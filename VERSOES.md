@@ -11,6 +11,7 @@ Para voltar a uma versão anterior: Releases → escolher a versão → baixar o
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.1.1 | 30/11/2026 | Novo visual dos e-mails do Trabalhe conosco (confirmação ao candidato e aviso ao RH): logo da ISOLEV embutida, resumo do envio, próximos passos e rodapé com contato; layout que funciona no Outlook, Gmail e celular. |
 | 1.1.0 | 30/11/2026 | Nova página Trabalhe conosco (/trabalhe-conosco): formulário com currículo, guardado no Blob privado (contêiner curriculos, apagado após 12 meses) e enviado ao rh@ pela caixa nao-responda@, com confirmação ao candidato. Nova página Política de Privacidade (/privacidade). Links antigos do Wix redirecionados. Primeira função (pasta api). Botão Trabalhe conosco também no menu do topo e num cartão na seção Contato. Rolagem mais leve: mosaico sem máscaras (cada foto é uma imagem própria), parallax movendo um único bloco, animações paradas quando a seção sai da tela e cabeçalho sem desfoque. Menu em gaveta também em telas de 761 a 1279 px (antes o menu quebrava em duas linhas). |
 | 1.0.3 | 30/11/2026 | Fabricantes: rolagem refeita sem a rolagem nativa do navegador (que travava no iPhone). Roda sozinha, acompanha o dedo ao arrastar, ganha embalo ao soltar e para enquanto se segura. Área de toque maior. |
 | 1.0.2 | 30/11/2026 | Celular: a página não escorrega mais para os lados ao rolar (menu lateral e imagens contidos na tela). Fabricantes: continuam rodando sozinhos, mas agora dá para arrastar com o dedo (ou mouse) e param enquanto você segura. |

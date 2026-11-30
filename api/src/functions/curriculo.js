@@ -56,11 +56,35 @@ async function guardar(nome, buf, mime, meta) {
   return nome;
 }
 
-const linha = (k, v) => v ? `<tr><td style="padding:8px 16px 8px 0;color:#8E8E8E;font-size:13px;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:8px 0;font-size:15px;color:#141414">${v}</td></tr>` : '';
-const moldura = corpo => `<div style="font-family:Segoe UI,Arial,sans-serif;max-width:620px;margin:0 auto;border-top:4px solid #E1000F;background:#fff">
-<div style="padding:28px 32px 8px"><div style="font-size:12px;letter-spacing:2px;font-weight:700;color:#E1000F">GRUPO ISOLEV</div></div>
-<div style="padding:0 32px 28px">${corpo}</div>
-<div style="padding:16px 32px;background:#141414;color:#9A9A9A;font-size:12px">Isolev Soluções em Climatização LTDA · www.isolev.com.br</div></div>`;
+const fs = require('fs');
+const path = require('path');
+const LOGO = fs.readFileSync(path.join(__dirname, '..', 'assets', 'logo.png')).toString('base64');
+const logoAnexo = () => ({ '@odata.type': '#microsoft.graph.fileAttachment', name: 'logo-isolev.png', contentType: 'image/png', contentBytes: LOGO, contentId: 'logo-isolev', isInline: true });
+
+// Layout de e-mail em tabelas (funciona no Outlook, Gmail e celular)
+const F = "font-family:'Segoe UI',Helvetica,Arial,sans-serif";
+function emailHTML({ preheader, titulo, corpo, rodapeNota }) {
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>${esc(titulo)}</title></head>
+<body style="margin:0;padding:0;background:#EFEFEF">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EFEFEF" style="background:#EFEFEF"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background:#FFFFFF">
+<tr><td height="4" bgcolor="#E1000F" style="height:4px;line-height:4px;font-size:0;background:#E1000F">&nbsp;</td></tr>
+<tr><td style="padding:32px 40px 8px"><img src="cid:logo-isolev" width="150" alt="Grupo ISOLEV" style="display:block;width:150px;height:auto;border:0"></td></tr>
+<tr><td style="padding:24px 40px 8px;${F}"><h1 style="margin:0;font-size:26px;line-height:1.25;font-weight:700;color:#141414">${titulo}</h1></td></tr>
+<tr><td style="padding:8px 40px 36px;${F};font-size:15px;line-height:1.7;color:#3A3A3A">${corpo}</td></tr>
+<tr><td style="padding:0 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#E6E6E6" style="height:1px;line-height:1px;font-size:0">&nbsp;</td></tr></table></td></tr>
+<tr><td style="padding:22px 40px 30px;${F};font-size:12px;line-height:1.7;color:#8E8E8E">
+<strong style="color:#141414">Grupo ISOLEV</strong> · Ar condicionado e ventilação desde 1962<br>
+Av. Dilermando Reis, 160 · São Paulo/SP · (11) 5614-8877 · <a href="https://www.isolev.com.br" style="color:#E1000F;text-decoration:none">isolev.com.br</a>${rodapeNota ? `<br><br>${rodapeNota}` : ''}
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+}
+const ficha = linhas => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F6F6F6" style="background:#F6F6F6;border-left:3px solid #E1000F;margin:6px 0 4px">` +
+  linhas.filter(l => l[1]).map(([k, v], i) => `<tr><td style="padding:${i ? 4 : 16}px 20px ${i === linhas.filter(l => l[1]).length - 1 ? 16 : 4}px;${F};font-size:13px;color:#8E8E8E;width:130px;vertical-align:top">${k}</td><td style="padding:${i ? 4 : 16}px 20px ${i === linhas.filter(l => l[1]).length - 1 ? 16 : 4}px 0;${F};font-size:14px;color:#141414;vertical-align:top">${v}</td></tr>`).join('') + `</table>`;
+const passo = (n, t) => `<tr><td style="padding:6px 14px 6px 0;${F};font-size:15px;font-weight:700;color:#E1000F;vertical-align:top;width:28px">${n}</td><td style="padding:6px 0;${F};font-size:15px;line-height:1.6;color:#3A3A3A">${t}</td></tr>`;
 
 app.http('curriculo', {
   methods: ['POST'],
@@ -102,7 +126,7 @@ app.http('curriculo', {
       if (!tipo || !tipo.magic.every((b, i) => buf[i] === b)) return resp(400, { erro: 'O currículo precisa estar em PDF, DOC ou DOCX.' });
 
       const dt = new Date();
-      const dataBR = dt.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+      const dataBR = dt.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
       const stamp = dt.toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
       const nomeArq = `curriculo-${slug(d.nome)}.${ext}`;
       const blob = `${dt.getUTCFullYear()}/${String(dt.getUTCMonth() + 1).padStart(2, '0')}/${stamp}_${slug(d.nome)}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -110,29 +134,45 @@ app.http('curriculo', {
       await guardar(blob, buf, tipo.mime, { nome: d.nome, email: d.email, telefone: d.telefone, area: d.area, cargo: d.cargo, consentimento: 'sim ' + dt.toISOString() });
 
       const token = await tokenGraph();
-      const tabela = '<table style="border-collapse:collapse;margin:8px 0 18px">' +
-        linha('Nome', esc(d.nome)) + linha('E-mail', `<a href="mailto:${esc(d.email)}" style="color:#E1000F">${esc(d.email)}</a>`) +
-        linha('Telefone', esc(d.telefone)) + linha('Cidade/UF', esc(d.cidade)) + linha('Área', esc(d.area)) +
-        linha('Cargo pretendido', esc(d.cargo)) +
-        linha('LinkedIn', d.linkedin ? `<a href="${esc(d.linkedin)}" style="color:#E1000F">${esc(d.linkedin)}</a>` : '') +
-        linha('Recebido em', esc(dataBR)) + '</table>';
-      const sobre = d.mensagem ? `<div style="font-size:13px;color:#8E8E8E;margin-bottom:6px">Sobre o candidato</div><div style="font-size:15px;line-height:1.6;white-space:pre-wrap;border-left:3px solid #E1000F;padding:4px 0 4px 14px">${esc(d.mensagem)}</div>` : '';
+      const link = (u, t) => `<a href="${esc(u)}" style="color:#E1000F;text-decoration:none">${esc(t)}</a>`;
+      const tabela = ficha([
+        ['Nome', `<strong>${esc(d.nome)}</strong>`], ['E-mail', link('mailto:' + d.email, d.email)],
+        ['Telefone', link('tel:' + d.telefone.replace(/[^\d+]/g, ''), d.telefone)], ['Cidade/UF', esc(d.cidade)],
+        ['Área', esc(d.area)], ['Cargo pretendido', esc(d.cargo)],
+        ['LinkedIn', d.linkedin ? link(d.linkedin, d.linkedin.replace(/^https?:\/\/(www\.)?/, '')) : ''], ['Recebido em', esc(dataBR)]
+      ]);
+      const sobre = d.mensagem ? `<p style="margin:24px 0 6px;font-size:13px;color:#8E8E8E">Sobre o candidato</p><p style="margin:0;white-space:pre-wrap">${esc(d.mensagem)}</p>` : '';
 
       await enviar(token, {
         subject: `Currículo — ${d.area} — ${d.nome}`,
-        importance: 'normal',
-        body: { contentType: 'HTML', content: moldura(`<h2 style="margin:8px 0 4px;font-size:22px;color:#141414">Novo currículo pelo site</h2><div style="color:#555;font-size:14px;margin-bottom:10px">Responda este e-mail para falar direto com o candidato.</div>${tabela}${sobre}<div style="margin-top:20px;font-size:12px;color:#8E8E8E">O candidato autorizou o uso dos dados para processos seletivos e a guarda por até 12 meses. Cópia guardada em: ${esc(blob)}</div>`) },
+        body: { contentType: 'HTML', content: emailHTML({
+          preheader: `${d.nome} · ${d.cargo} · ${d.cidade}`,
+          titulo: 'Novo currículo pelo site',
+          corpo: `<p style="margin:0 0 18px">O currículo está anexado a este e-mail. Para falar com o candidato, é só clicar em <strong>Responder</strong>.</p>${tabela}${sobre}`,
+          rodapeNota: `O candidato autorizou o uso dos dados para processos seletivos e a guarda por até 12 meses. Cópia guardada em curriculos/${esc(blob)}.`
+        }) },
         toRecipients: [{ emailAddress: { address: process.env.MAIL_RH } }],
         replyTo: [{ emailAddress: { address: d.email, name: d.nome } }],
-        attachments: [{ '@odata.type': '#microsoft.graph.fileAttachment', name: nomeArq, contentType: tipo.mime, contentBytes: buf.toString('base64') }]
+        attachments: [logoAnexo(), { '@odata.type': '#microsoft.graph.fileAttachment', name: nomeArq, contentType: tipo.mime, contentBytes: buf.toString('base64') }]
       });
 
       if (process.env.CV_CONFIRMACAO !== '0') {
         try {
+          const primeiro = esc(d.nome.split(' ')[0]);
           await enviar(token, {
             subject: 'Recebemos o seu currículo — Grupo ISOLEV',
-            body: { contentType: 'HTML', content: moldura(`<h2 style="margin:8px 0 12px;font-size:22px;color:#141414">Olá, ${esc(d.nome.split(' ')[0])}!</h2><p style="font-size:15px;line-height:1.7;color:#333;margin:0 0 14px">Recebemos o seu currículo para a área de <b>${esc(d.area)}</b>. Obrigado pelo interesse em fazer parte do Grupo ISOLEV.</p><p style="font-size:15px;line-height:1.7;color:#333;margin:0 0 14px">Nossa equipe de Recursos Humanos vai analisar o seu perfil e entra em contato se houver uma vaga compatível. Seu currículo fica guardado por até 12 meses.</p><p style="font-size:13px;line-height:1.6;color:#8E8E8E;margin:22px 0 0">Esta é uma mensagem automática; por favor, não responda. Para pedir a exclusão dos seus dados, escreva para rh@isolev.com.br.</p>`) },
-            toRecipients: [{ emailAddress: { address: d.email, name: d.nome } }]
+            body: { contentType: 'HTML', content: emailHTML({
+              preheader: 'Obrigado pelo interesse em fazer parte do Grupo ISOLEV.',
+              titulo: `Olá, ${primeiro}! Recebemos o seu currículo.`,
+              corpo: `<p style="margin:0 0 20px">Obrigado pelo interesse em fazer parte do Grupo ISOLEV. Estes são os dados que recebemos:</p>` +
+                ficha([['Área', esc(d.area)], ['Cargo pretendido', esc(d.cargo)], ['Arquivo', esc(arq.name)], ['Enviado em', esc(dataBR)]]) +
+                `<p style="margin:28px 0 8px;font-size:13px;font-weight:700;letter-spacing:1.5px;color:#141414">PRÓXIMOS PASSOS</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">${passo('01', 'Nossa equipe de Recursos Humanos analisa o seu perfil.')}${passo('02', 'Se houver uma vaga compatível, entramos em contato pelo telefone ou e-mail informados.')}${passo('03', 'Seu currículo fica guardado por até 12 meses para novas oportunidades.')}</table>
+<p style="margin:26px 0 0">Enquanto isso, conheça algumas das nossas obras em <a href="https://www.isolev.com.br" style="color:#E1000F;text-decoration:none;font-weight:600">isolev.com.br</a>.</p>`,
+              rodapeNota: 'Esta é uma mensagem automática, por favor não responda. Para corrigir ou excluir seus dados, escreva para <a href="mailto:rh@isolev.com.br" style="color:#8E8E8E">rh@isolev.com.br</a>.'
+            }) },
+            toRecipients: [{ emailAddress: { address: d.email, name: d.nome } }],
+            attachments: [logoAnexo()]
           });
         } catch (e) { context.warn('confirmação não enviada: ' + e.message); }
       }
