@@ -1,0 +1,22 @@
+# Site Grupo ISOLEV — Controle de versões
+
+Formato **MAJOR.MINOR.PATCH** (ex.: 1.2.3):
+
+- **MAJOR** (1.x.x → 2.0.0): site refeito ou mudança grande de layout.
+- **MINOR** (1.0.x → 1.1.0): seção ou recurso novo (nova página, novo bloco, formulário etc.).
+- **PATCH** (1.0.0 → 1.0.1): ajustes e correções (textos, fotos, links, números).
+
+Cada versão publicada fica marcada no GitHub como **Release** com a tag `v1.0.1`, `v1.1.0` etc.
+Para voltar a uma versão anterior: Releases → escolher a versão → baixar o código → subir de novo.
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| 1.0.1 | 30/11/2026 | Botões "Portfólio" passam a abrir o PORTFOLIO-ISOLEV-NOV26-R1.pdf. Versão marcada no código (meta "versao"). Criado este controle de versões. |
+| 1.0.0 | 30/11/2026 | Site inicial: novo layout institucional, mosaico animado com parallax, versão celular, publicação automática no Azure Static Web Apps. |
+
+## Como registrar uma nova versão
+
+1. Fazer as alterações e salvar no GitHub com a mensagem começando pela versão, ex.: `v1.0.2 — troca da foto do Rochaverá`.
+2. Acrescentar uma linha no topo da tabela acima.
+3. Atualizar a versão no `index.html` (linha `<meta name="versao" ...>`).
+4. Em **Releases → Draft a new release**, criar a tag `v1.0.2` na branch `main`, título `v1.0.2 — resumo`, e publicar.
