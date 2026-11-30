@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo ISOLEV — Ar condicionado e ventilação desde 1962</title>
+<meta name="description" content="Há 64 anos o Grupo ISOLEV projeta e instala sistemas de ar condicionado, ventilação e exaustão mecânica, pressurização de escadas e extração de fumaça para grandes obras no Brasil e na América do Sul.">
+<link rel="canonical" href="https://www.isolev.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grupo ISOLEV — Ar condicionado e ventilação desde 1962">
+<meta property="og:description" content="Projeto e instalação de HVAC para grandes empreendimentos. 698 mil TR instalados, 840+ vagões climatizados.">
+<meta property="og:image" content="https://www.isolev.com.br/img/og-isolev.jpg">
+<meta property="og:url" content="https://www.isolev.com.br/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:#E1000F}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1%)}}
+@keyframes drx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dry{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes slh{from{transform:translateX(-3.5%)}to{transform:translateX(3.5%)}}@keyframes slv{from{transform:translateY(-3.5%)}to{transform:translateY(3.5%)}}
+.slh{animation:slh 8s ease-in-out infinite alternate}.slv{animation:slv 8s ease-in-out infinite alternate}
+.up{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+.kb{animation:kb 24s ease-in-out infinite alternate}
+.lx{transform-origin:left;animation:drx 1.4s .7s cubic-bezier(.6,0,.2,1) both}.ly{transform-origin:top;animation:dry 1.4s .9s cubic-bezier(.6,0,.2,1) both}
+.mq{animation:mq 38s linear infinite}
+.zm{overflow:hidden}.zm img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.zm:hover img{transform:scale(1.07)}
+.card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.card:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(0,0,0,.14)}
+.card .bar{transition:width .5s}.card:hover .bar{width:100%!important}
+.snap{scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#E1000F #EEE}.snap>*{scroll-snap-align:start}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}.grow{transform-origin:left;animation:grow linear both;animation-timeline:view();animation-range:entry 15% cover 40%}}
+.tag{position:relative}.tag::before{content:"";position:absolute;top:0;bottom:0;right:calc(100% - 1px);width:100vw;background:inherit}
+@keyframes tagin{from{transform:translateX(-100vw)}to{transform:none}}
+.tag0{animation:tagin 1.2s .25s cubic-bezier(.7,0,.2,1) both}
+@supports (animation-timeline:view()){.tagv{animation:tagin both;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-timeline:view();animation-range:entry 0% cover 32%}}
+
+
+/* cada foto do mosaico com zoom lento dentro da própria moldura */
+.tl{position:absolute;overflow:hidden;-webkit-mask-image:url(img/mosaico.webp);mask-image:url(img/mosaico.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;translate:var(--px,0px) var(--py,0px)}
+.ti{position:absolute;inset:0;background-image:url(img/mosaico.webp);background-repeat:no-repeat;animation:tz 12s ease-in-out infinite alternate;will-change:transform}
+@keyframes tz{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){.ti{animation:none}}
+/* parallax do mosaico: fotos e linhas como um bloco só */
+#inicio .kb{animation:kb 24s ease-in-out infinite alternate,floaty 7s ease-in-out infinite alternate}
+@keyframes floaty{from{translate:0 -5px}to{translate:0 5px}}
+
+#inicio .slh,#inicio .slv{translate:var(--lx,0px) var(--ly,0px)}
+#inicio img[src="img/mosaico.webp"]{translate:var(--px,0px) var(--py,0px);will-change:translate}
+/* ---------- desktop: elementos só do celular ficam ocultos ---------- */
+.mbtn,.mnav,.mbar{display:none}
+/* ---------- celular ---------- */
+@media (max-width:760px){
+body{padding-bottom:68px}
+section[id]{scroll-margin-top:64px}
+/* cabeçalho + menu em gaveta */
+header > div{padding:10px 20px!important;flex-wrap:nowrap!important}
+header img{height:36px!important}
+header nav{display:none!important}
+.mbtn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;padding:0;cursor:pointer}
+.mbtn span{display:block;width:24px;height:2px;background:#141414;position:relative;transition:background .2s}
+.mbtn span::before,.mbtn span::after{content:"";position:absolute;left:0;width:24px;height:2px;background:#141414;transition:transform .25s}
+.mbtn span::before{top:-7px}.mbtn span::after{top:7px}
+.menu-open .mbtn span{background:transparent}
+.menu-open .mbtn span::before{transform:translateY(7px) rotate(45deg)}
+.menu-open .mbtn span::after{transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:block;position:fixed;inset:65px 0 0 0;z-index:19;background:#141414;color:#fff;padding:28px 24px 40px;transform:translateX(100%);transition:transform .35s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+.menu-open .mnav{transform:none}
+.mnav a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #2A2A2A;font-size:20px;font-weight:600;color:#fff}
+.mnav a::after{content:"→";color:#E1000F;font-weight:500}
+.mnav .mnav-pdf{margin-top:28px;justify-content:center;border:0;background:#E1000F;padding:16px;font-size:16px;letter-spacing:.5px}
+.mnav .mnav-pdf::after{content:""}
+.mnav-info{margin-top:28px;font-size:14px;line-height:1.8;color:#A8A8A8}
+.menu-open{overflow:hidden}
+/* barra fixa de contato */
+.mbar{display:grid;grid-template-columns:1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:18;background:#fff;border-top:1px solid #E6E6E6;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:60px;font-size:14px;font-weight:600}
+.mbar a:first-child{color:#141414}
+.mbar a:last-child{background:#E1000F;color:#fff}
+/* tipografia */
+h1{font-size:34px!important;line-height:1.12!important;letter-spacing:-.6px!important}
+h2{font-size:27px!important;line-height:1.2!important;letter-spacing:-.3px!important}
+h3{font-size:16px!important}
+p{font-size:15px!important;line-height:1.7!important}
+.tag{font-size:12px!important;padding:6px 14px!important;margin-bottom:18px!important}
+/* espaçamentos das seções */
+section[style*="max-width: 1280px"],section > div[style*="max-width: 1280px"]{padding:56px 20px!important;gap:32px!important}
+/* topo: mosaico primeiro, texto depois */
+#inicio{flex-direction:column}
+#inicio > div{flex:0 0 auto!important}
+#inicio > div:nth-child(2){order:-1;min-height:0!important;container-type:normal!important;margin:0;width:100%;aspect-ratio:2138/1887}
+#inicio > div:nth-child(2) > div{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;transform:none!important}
+#inicio > div:first-child > div{padding:28px 20px 40px!important;max-width:none!important}
+#inicio .tag0{margin-bottom:18px!important}
+#inicio p{margin-bottom:28px!important}
+#inicio > div:first-child a{flex:1 1 100%;text-align:center;padding-top:16px!important;padding-bottom:16px!important}
+/* números 2x2 */
+section[aria-label="Números"] > div{grid-template-columns:1fr 1fr!important;padding:8px 20px!important}
+section[aria-label="Números"] > div > div{padding:22px 8px 22px 0!important;border-right:0!important;border-bottom:1px solid #2C2C2C}
+section[aria-label="Números"] > div > div:nth-child(n+3){border-bottom:0}
+section[aria-label="Números"] > div > div > div:first-child{font-size:28px!important;white-space:nowrap}
+section[aria-label="Números"] > div > div > div:first-child span:not([data-count]){font-size:13px!important}
+section[aria-label="Números"] > div > div > div:last-child{font-size:12px!important}
+/* empresa */
+#empresa{padding:40px 0 8px!important}
+#empresa > div{clip-path:polygon(0 0,90% 0,100% 5%,100% 100%,10% 100%,0 95%)!important}
+#empresa > div > div{padding:56px 24px!important}
+#empresa > div > div > img:first-child{height:52px!important;margin-bottom:28px!important}
+#empresa > div > div > div img{height:52px!important}
+/* atuação */
+#atuacao > div:nth-child(2){grid-template-columns:1fr!important;padding-top:0!important;gap:12px!important}
+#atuacao > div:nth-child(2) > div{padding:20px!important}
+#atuacao strong{white-space:nowrap}
+#atuacao > div:first-child > div > div > div:first-child{font-size:14px!important}
+/* engenharia */
+#engenharia > div:first-child{padding-bottom:40px!important}
+#engenharia > div:first-child > div:last-child{grid-template-rows:180px 140px!important}
+#engenharia > div:first-child > div:first-child > div > div > div:first-child{font-size:20px!important}
+#engenharia .mq img{transform:scale(.75)}
+/* obras */
+#obras article img{height:220px!important}
+#obras article > div:last-child{padding:18px 18px 22px!important}
+#obras .snap > article{flex:0 0 78vw!important;height:380px!important}
+#obras > div > div[style*="grid-template-columns"]{gap:18px!important}
+/* ferrovias e usinas */
+#ferrovias figure{flex-basis:100%!important}
+#ferrovias div[style*="grid-template-columns"]{gap:36px!important}
+#usinas figure figcaption{font-size:12px!important}
+/* clientes */
+#clientes > div > div:last-child{padding:12px!important}
+/* contato */
+#contato form{grid-template-columns:1fr!important;padding:24px 20px!important;gap:14px!important}
+#contato > div:first-child{width:120px!important;height:140px!important}
+#contato a,#contato div[style*="display: flex"]{font-size:15px!important}
+/* rodapé */
+footer > div{flex-direction:column;align-items:flex-start!important;padding:32px 20px!important;gap:18px!important}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+body{overflow-x:hidden}
+}
+</style>
+</head>
+<body>
+<div style="font-family: Montserrat, system-ui, sans-serif; color: #141414; background: #FFFFFF; font-weight: 400">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #ECECEC">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#inicio" aria-label="Grupo ISOLEV — início"><img src="img/logo-isolev.png" alt="Grupo ISOLEV — Ar condicionado e ventilação" style="height: 50px; display: block"></a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase">
+<a href="#empresa">Empresa</a><a href="#atuacao">Atuação</a><a href="#engenharia">Engenharia</a><a href="#obras">Obras</a><a href="#ferrovias">Ferrovias</a><a href="#usinas">Usinas</a><a href="#contato">Contato</a>
+<span aria-hidden="true" style="width: 1px; height: 28px; background: #E1000F"></span>
+<a href="https://isolev.blob.core.windows.net/portifolio/portfolio-isolev-nov26-rev0.pdf" target="_blank" rel="noopener" style="color: #E1000F; font-weight: 700">Portfólio</a>
+</nav>
+<button class="mbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+</div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+<a href="#empresa">Empresa</a><a href="#atuacao">Atuação</a><a href="#engenharia">Engenharia</a><a href="#obras">Obras</a><a href="#ferrovias">Ferrovias</a><a href="#usinas">Usinas</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
+<a class="mnav-pdf" href="https://isolev.blob.core.windows.net/portifolio/portfolio-isolev-nov26-rev0.pdf" target="_blank" rel="noopener">Baixar portfólio 2026</a>
+<p class="mnav-info">(11) 5614-8877<br>comercial@isolev.com.br<br>Av. Dilermando Reis, 160 — São Paulo/SP</p>
+</nav>
+<div class="mbar"><a href="tel:+551156148877"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Ligar</a><a href="#contato">Solicitar proposta</a></div>
+
+<section id="inicio" style="display: flex; flex-wrap: wrap; align-items: stretch; background: #FFFFFF">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; justify-content: flex-end">
+<div style="max-width: 600px; width: 100%; box-sizing: border-box; padding: 104px 56px 88px 40px; display: flex; flex-direction: column; justify-content: center">
+<span class="tag tag0" style="align-self: flex-start; background: #141414; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 32px">Desde 1962 · 64 anos</span>
+<h1 class="up d1" style="margin: 0 0 24px; font-size: 54px; line-height: 1.08; font-weight: 700; letter-spacing: -1.2px">O conforto que você merece, com a <span style="color: #E1000F">eficiência</span> que você precisa.</h1>
+<p class="up d2" style="margin: 0 0 40px; font-size: 17px; line-height: 1.75; font-weight: 300; color: #4A4A4A">Projeto e instalação de ar condicionado, ventilação e exaustão mecânica, pressurização de escadas e extração de fumaça para grandes empreendimentos no Brasil e na América do Sul.</p>
+<div class="up d3" style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#contato" style="background: #E1000F; color: #FFFFFF; padding: 17px 30px; font-size: 14px; font-weight: 600; letter-spacing: 0.5px">Solicitar proposta</a>
+<a href="https://isolev.blob.core.windows.net/portifolio/portfolio-isolev-nov26-rev0.pdf" target="_blank" rel="noopener" style="border: 1.5px solid #141414; padding: 15.5px 28px; font-size: 14px; font-weight: 600; letter-spacing: 0.5px">Baixar portfólio 2026</a>
+</div>
+</div>
+</div>
+<div style="flex: 1.25 1 560px; min-width: 0; min-height: 680px; position: relative; overflow: hidden; container-type: size">
+<div style="position: absolute; left: 0; top: 50%; height: max(100cqh, calc(100cqw * 1887 / 2138)); aspect-ratio: 2138 / 1887; transform: translateY(-50%)">
+<div class="kb" style="position: absolute; inset: 0; transform-origin: 20% 50%">
+<div aria-hidden="true" class="slh" style="position: absolute; left: 24.60%; top: 2.91%; width: 46.45%; height: 2px; animation-duration: 7.1s; animation-delay: -0.5s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.50s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 83.77%; top: 16.06%; width: 16.23%; height: 2px; animation-duration: 8.8s; animation-delay: -0.2s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.58s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 3.27%; top: 17.22%; width: 46.54%; height: 2px; animation-duration: 8.2s; animation-delay: -1.1s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.66s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 50.94%; top: 23.90%; width: 26.80%; height: 2px; animation-duration: 5.8s; animation-delay: -1.5s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.74s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 4.58%; top: 34.02%; width: 28.34%; height: 2px; animation-duration: 5.7s; animation-delay: -1.3s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.82s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 56.74%; top: 41.71%; width: 38.35%; height: 2px; animation-duration: 5.8s; animation-delay: -0.3s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.90s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 93.73%; top: 43.19%; width: 6.27%; height: 2px; animation-duration: 7.6s; animation-delay: -2.5s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.98s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 34.85%; top: 43.30%; width: 20.91%; height: 2px; animation-duration: 6.1s; animation-delay: -0.7s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.06s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 61.18%; top: 58.19%; width: 28.81%; height: 2px; animation-duration: 8.6s; animation-delay: -2.8s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.14s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 1.40%; top: 59.72%; width: 51.17%; height: 2px; animation-duration: 8.4s; animation-delay: -1.2s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.22s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 53.70%; top: 60.25%; width: 12.44%; height: 2px; animation-duration: 10.4s; animation-delay: -0.1s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.30s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 59.35%; top: 73.03%; width: 13.05%; height: 2px; animation-duration: 9.8s; animation-delay: -0.9s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.38s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 84.89%; top: 73.56%; width: 15.11%; height: 2px; animation-duration: 6.2s; animation-delay: -0.4s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.46s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 4.35%; top: 74.67%; width: 54.30%; height: 2px; animation-duration: 7.0s; animation-delay: -2.4s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.54s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 82.41%; top: 97.99%; width: 17.59%; height: 2px; animation-duration: 6.4s; animation-delay: -1.7s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.62s"></div></div>
+<div aria-hidden="true" class="slh" style="position: absolute; left: 1.31%; top: 98.78%; width: 39.62%; height: 2px; animation-duration: 8.7s; animation-delay: -1.1s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.70s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 50.19%; top: 0.00%; width: 2px; height: 16.53%; animation-duration: 8.2s; animation-delay: -0.2s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.78s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 83.02%; top: 0.00%; width: 2px; height: 23.95%; animation-duration: 5.8s; animation-delay: -0.6s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.86s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 10.20%; top: 3.29%; width: 2px; height: 24.38%; animation-duration: 8.9s; animation-delay: -1.3s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 1.94s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 99.11%; top: 16.43%; width: 2px; height: 25.70%; animation-duration: 7.1s; animation-delay: -1.8s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.02s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 49.72%; top: 17.38%; width: 2px; height: 25.28%; animation-duration: 7.8s; animation-delay: -0.9s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.10s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 84.05%; top: 17.86%; width: 2px; height: 22.79%; animation-duration: 9.5s; animation-delay: -2.1s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.18s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 33.54%; top: 34.08%; width: 2px; height: 25.81%; animation-duration: 6.7s; animation-delay: -1.7s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.26s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 93.69%; top: 42.50%; width: 2px; height: 12.98%; animation-duration: 8.1s; animation-delay: -2.6s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.34s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 10.38%; top: 43.93%; width: 2px; height: 24.43%; animation-duration: 9.1s; animation-delay: -0.9s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.42s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 59.31%; top: 43.99%; width: 2px; height: 15.10%; animation-duration: 10.4s; animation-delay: -0.4s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.50s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 94.25%; top: 58.66%; width: 2px; height: 12.03%; animation-duration: 7.6s; animation-delay: -2.3s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.58s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 71.66%; top: 59.51%; width: 2px; height: 11.39%; animation-duration: 6.3s; animation-delay: -1.5s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.66s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 45.32%; top: 59.78%; width: 2px; height: 11.18%; animation-duration: 5.7s; animation-delay: -2.0s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.74s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 53.46%; top: 61.10%; width: 2px; height: 13.20%; animation-duration: 9.3s; animation-delay: -1.7s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.82s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 8.19%; top: 71.97%; width: 2px; height: 24.38%; animation-duration: 9.9s; animation-delay: -0.9s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.90s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 80.96%; top: 73.24%; width: 2px; height: 26.76%; animation-duration: 9.0s; animation-delay: -1.8s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.98s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 59.12%; top: 74.14%; width: 2px; height: 25.86%; animation-duration: 8.4s; animation-delay: -1.4s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 3.06s"></div></div>
+<div aria-hidden="true" class="slv" style="position: absolute; left: 25.07%; top: 76.21%; width: 2px; height: 23.79%; animation-duration: 9.7s; animation-delay: -2.8s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 3.14s"></div></div>
+<img src="img/mosaico.webp" alt="Mosaico de obras do Grupo ISOLEV" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<div aria-hidden="true" class="tl" style="left: 11.366%; top: 4.081%; width: 38.260%; height: 12.719%; -webkit-mask-size: 261.369% 786.250%; mask-size: 261.369% 786.250%; -webkit-mask-position: 18.409% 4.675%; mask-position: 18.409% 4.675%"><div class="ti" style="background-size: 261.369% 786.250%; background-position: 18.409% 4.675%; transform-origin: 20% 30%; animation-duration: 10.9s; animation-delay: -1.4s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 50.421%; top: 4.081%; width: 31.993%; height: 19.502%; -webkit-mask-size: 312.573% 512.772%; mask-size: 312.573% 512.772%; -webkit-mask-position: 74.140% 5.069%; mask-position: 74.140% 5.069%"><div class="ti" style="background-size: 312.573% 512.772%; background-position: 74.140% 5.069%; transform-origin: 80% 40%; animation-duration: 12.9s; animation-delay: -0.7s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 83.583%; top: 4.134%; width: 16.417%; height: 11.447%; -webkit-mask-size: 609.117% 873.611%; mask-size: 609.117% 873.611%; -webkit-mask-position: 100.000% 4.668%; mask-position: 100.000% 4.668%"><div class="ti" style="background-size: 609.117% 873.611%; background-position: 100.000% 4.668%; transform-origin: 50% 80%; animation-duration: 12.2s; animation-delay: -3.3s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 84.425%; top: 15.845%; width: 15.014%; height: 25.013%; -webkit-mask-size: 666.044% 399.788%; mask-size: 666.044% 399.788%; -webkit-mask-position: 99.340% 21.131%; mask-position: 99.340% 21.131%"><div class="ti" style="background-size: 666.044% 399.788%; background-position: 99.340% 21.131%; transform-origin: 30% 70%; animation-duration: 9.3s; animation-delay: -4.6s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 11.366%; top: 17.594%; width: 38.167%; height: 16.322%; -webkit-mask-size: 262.010% 612.662%; mask-size: 262.010% 612.662%; -webkit-mask-position: 18.381% 21.026%; mask-position: 18.381% 21.026%"><div class="ti" style="background-size: 262.010% 612.662%; background-position: 18.381% 21.026%; transform-origin: 70% 20%; animation-duration: 9.2s; animation-delay: -3.9s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 50.000%; top: 24.589%; width: 33.770%; height: 16.799%; -webkit-mask-size: 296.122% 595.268%; mask-size: 296.122% 595.268%; -webkit-mask-position: 75.494% 29.554%; mask-position: 75.494% 29.554%"><div class="ti" style="background-size: 296.122% 595.268%; background-position: 75.494% 29.554%; transform-origin: 50% 50%; animation-duration: 9.4s; animation-delay: -0.8s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 34.097%; top: 33.757%; width: 15.388%; height: 9.168%; -webkit-mask-size: 649.848% 1090.751%; mask-size: 649.848% 1090.751%; -webkit-mask-position: 40.299% 37.165%; mask-position: 40.299% 37.165%"><div class="ti" style="background-size: 649.848% 1090.751%; background-position: 40.299% 37.165%; transform-origin: 20% 30%; animation-duration: 11.5s; animation-delay: -7.4s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 11.366%; top: 34.605%; width: 47.568%; height: 39.958%; -webkit-mask-size: 210.226% 250.265%; mask-size: 210.226% 250.265%; -webkit-mask-position: 21.677% 57.635%; mask-position: 21.677% 57.635%"><div class="ti" style="background-size: 210.226% 250.265%; background-position: 21.677% 57.635%; transform-origin: 80% 40%; animation-duration: 9.7s; animation-delay: -2.0s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 59.542%; top: 42.024%; width: 25.070%; height: 16.110%; -webkit-mask-size: 398.881% 620.724%; mask-size: 398.881% 620.724%; -webkit-mask-position: 79.463% 50.095%; mask-position: 79.463% 50.095%"><div class="ti" style="background-size: 398.881% 620.724%; background-position: 79.463% 50.095%; transform-origin: 50% 80%; animation-duration: 12.8s; animation-delay: -8.5s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 84.752%; top: 41.971%; width: 9.214%; height: 16.110%; -webkit-mask-size: 1085.279% 620.724%; mask-size: 1085.279% 620.724%; -webkit-mask-position: 93.354% 50.032%; mask-position: 93.354% 50.032%"><div class="ti" style="background-size: 1085.279% 620.724%; background-position: 93.354% 50.032%; transform-origin: 30% 70%; animation-duration: 12.5s; animation-delay: -3.6s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 94.528%; top: 43.667%; width: 5.472%; height: 29.518%; -webkit-mask-size: 1827.350% 338.779%; mask-size: 1827.350% 338.779%; -webkit-mask-position: 100.000% 61.955%; mask-position: 100.000% 61.955%"><div class="ti" style="background-size: 1827.350% 338.779%; background-position: 100.000% 61.955%; transform-origin: 70% 20%; animation-duration: 14.9s; animation-delay: -0.4s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 72.077%; top: 58.612%; width: 21.983%; height: 14.997%; -webkit-mask-size: 454.894% 666.784%; mask-size: 454.894% 666.784%; -webkit-mask-position: 92.386% 68.953%; mask-position: 92.386% 68.953%"><div class="ti" style="background-size: 454.894% 666.784%; background-position: 92.386% 68.953%; transform-origin: 50% 50%; animation-duration: 14.2s; animation-delay: -2.6s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 53.835%; top: 60.625%; width: 17.493%; height: 12.189%; -webkit-mask-size: 571.658% 820.435%; mask-size: 571.658% 820.435%; -webkit-mask-position: 65.249% 69.040%; mask-position: 65.249% 69.040%"><div class="ti" style="background-size: 571.658% 820.435%; background-position: 65.249% 69.040%; transform-origin: 20% 30%; animation-duration: 9.9s; animation-delay: -1.1s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 59.588%; top: 73.450%; width: 21.282%; height: 24.377%; -webkit-mask-size: 469.890% 410.217%; mask-size: 469.890% 410.217%; -webkit-mask-position: 75.698% 97.127%; mask-position: 75.698% 97.127%"><div class="ti" style="background-size: 469.890% 410.217%; background-position: 75.698% 97.127%; transform-origin: 80% 40%; animation-duration: 10.9s; animation-delay: -7.3s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 81.525%; top: 73.821%; width: 18.475%; height: 24.006%; -webkit-mask-size: 541.266% 416.556%; mask-size: 541.266% 416.556%; -webkit-mask-position: 100.000% 97.141%; mask-position: 100.000% 97.141%"><div class="ti" style="background-size: 541.266% 416.556%; background-position: 100.000% 97.141%; transform-origin: 50% 80%; animation-duration: 10.1s; animation-delay: -5.2s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 9.355%; top: 75.146%; width: 15.341%; height: 23.264%; -webkit-mask-size: 651.829% 429.841%; mask-size: 651.829% 429.841%; -webkit-mask-position: 11.050% 97.928%; mask-position: 11.050% 97.928%"><div class="ti" style="background-size: 651.829% 429.841%; background-position: 11.050% 97.928%; transform-origin: 30% 70%; animation-duration: 12.8s; animation-delay: -3.4s"></div></div>
+<div aria-hidden="true" class="tl" style="left: 25.491%; top: 75.305%; width: 33.349%; height: 22.523%; -webkit-mask-size: 299.860% 444.000%; mask-size: 299.860% 444.000%; -webkit-mask-position: 38.246% 97.196%; mask-position: 38.246% 97.196%"><div class="ti" style="background-size: 299.860% 444.000%; background-position: 38.246% 97.196%; transform-origin: 70% 20%; animation-duration: 12.3s; animation-delay: -0.6s"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Números" style="background: #141414; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr))">
+<div style="padding: 40px 28px 40px 0; border-right: 1px solid #333"><div style="font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums"><span data-count="64">64</span> <span style="font-size: 18px; font-weight: 500">anos</span></div><div style="font-size: 13px; font-weight: 300; color: #BDBDBD; margin-top: 4px">de história em HVAC</div></div>
+<div style="padding: 40px 28px; border-right: 1px solid #333"><div style="font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums"><span data-count="698">698</span> mil <span style="font-size: 18px; font-weight: 500">TR</span></div><div style="font-size: 13px; font-weight: 300; color: #BDBDBD; margin-top: 4px">instalados por segmento</div></div>
+<div style="padding: 40px 28px; border-right: 1px solid #333"><div style="font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums"><span data-count="840">840</span>+ <span style="font-size: 18px; font-weight: 500">vagões</span></div><div style="font-size: 13px; font-weight: 300; color: #BDBDBD; margin-top: 4px">climatizados e ventilados</div></div>
+<div style="padding: 40px 0 40px 28px"><div style="font-size: 44px; font-weight: 700">ISO <span style="font-size: 18px; font-weight: 500">9001</span></div><div style="font-size: 13px; font-weight: 300; color: #BDBDBD; margin-top: 4px">e empresa associada ABRAVA</div></div>
+</div>
+</section>
+
+<section id="empresa" style="padding: 96px 0 72px; background: #FFFFFF">
+<div class="rv" style="position: relative; max-width: 1360px; margin: 0 auto; clip-path: polygon(0 0, 88% 0, 100% 22%, 100% 100%, 12% 100%, 0 78%); background: #1A1A1A">
+<img class="kb" src="img/casa-maquinas.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.24">
+<div style="position: relative; max-width: 820px; margin: 0 auto; padding: 100px 40px; text-align: center; color: #FFFFFF">
+<img src="img/logo-isolev-branco.png" alt="Grupo ISOLEV" style="height: 72px; margin-bottom: 40px">
+<p style="margin: 0 0 22px; font-size: 18px; line-height: 1.8; font-weight: 300">Fundado em 1962, o <strong style="font-weight: 700">Grupo ISOLEV</strong> é uma empresa paulista com atuação nacional e internacional, que se orgulha de ter realizado instalações de <strong style="font-weight: 700">HVAC</strong> (Heating, Ventilating and Air Conditioning) em todo o Brasil e em países da América do Sul.</p>
+<p style="margin: 0 0 44px; font-size: 18px; line-height: 1.8; font-weight: 300">Buscamos sempre o sistema que melhor se adapta a cada obra, com reengenharia de valores e <strong style="font-weight: 600">otimização de custos</strong>, selecionando os melhores fabricantes e fornecedores para cada sistema.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px">
+<img src="img/iso9001.png" alt="Certificação ISO 9001" style="height: 76px">
+<img src="img/abrava.jpg" alt="ABRAVA — empresa associada" style="height: 84px">
+</div>
+</div>
+</div>
+</section>
+
+<section id="atuacao" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 112px; display: flex; flex-wrap: wrap; gap: 72px">
+<div class="rv" style="flex: 1 1 540px; min-width: 0">
+<span class="tag tagv" style="display: inline-block; background: #141414; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 28px">Atuação por segmento</span>
+<h2 style="margin: 0 0 40px; font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Capacidade instalada em toneladas de refrigeração</h2>
+<div style="display: grid; gap: 22px">
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Hotéis e edifícios comerciais</span><strong style="font-weight: 700">480.000 TR</strong></div><div style="height: 8px; background: #F0F0F0"><div class="grow" style="height: 100%; width: 100%; background: #E1000F"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Hospitais</span><strong style="font-weight: 700">78.000 TR</strong></div><div style="height: 8px; background: #F0F0F0"><div class="grow" style="height: 100%; width: 16.3%; background: #141414"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Shopping centers e hipermercados</span><strong style="font-weight: 700">57.000 TR</strong></div><div style="height: 8px; background: #F0F0F0"><div class="grow" style="height: 100%; width: 11.9%; background: #141414"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Indústria</span><strong style="font-weight: 700">31.000 TR</strong></div><div style="height: 8px; background: #F0F0F0"><div class="grow" style="height: 100%; width: 6.5%; background: #141414"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Bancos</span><strong style="font-weight: 700">29.000 TR</strong></div><div style="height: 8px; background: #F0F0F0"><div class="grow" style="height: 100%; width: 6%; background: #141414"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Telecomunicações</span><strong style="font-weight: 700">23.000 TR</strong></div><div style="height: 8px; background: #F0F0F0"><div class="grow" style="height: 100%; width: 4.8%; background: #141414"></div></div></div>
+</div>
+</div>
+<div class="rv" style="flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; padding-top: 72px">
+<div class="card" style="position: relative; background: #F5F5F5; padding: 30px 24px"><div class="bar" style="position: absolute; left: 0; top: 0; height: 3px; width: 32px; background: #E1000F"></div><div style="font-size: 13px; font-weight: 700; color: #E1000F; margin-bottom: 18px">01</div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Ar condicionado</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; font-weight: 300; color: #555">Água gelada, VRF, expansão direta e rooftop.</p></div>
+<div class="card" style="position: relative; background: #F5F5F5; padding: 30px 24px"><div class="bar" style="position: absolute; left: 0; top: 0; height: 3px; width: 32px; background: #E1000F"></div><div style="font-size: 13px; font-weight: 700; color: #E1000F; margin-bottom: 18px">02</div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Ventilação e exaustão mecânica</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; font-weight: 300; color: #555">De edifícios a túneis, metrôs e usinas.</p></div>
+<div class="card" style="position: relative; background: #F5F5F5; padding: 30px 24px"><div class="bar" style="position: absolute; left: 0; top: 0; height: 3px; width: 32px; background: #E1000F"></div><div style="font-size: 13px; font-weight: 700; color: #E1000F; margin-bottom: 18px">03</div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Pressurização de escadas</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; font-weight: 300; color: #555">Rotas de fuga seguras em caso de incêndio.</p></div>
+<div class="card" style="position: relative; background: #F5F5F5; padding: 30px 24px"><div class="bar" style="position: absolute; left: 0; top: 0; height: 3px; width: 32px; background: #E1000F"></div><div style="font-size: 13px; font-weight: 700; color: #E1000F; margin-bottom: 18px">04</div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Extração de fumaça</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; font-weight: 300; color: #555">Segurança para pessoas e edificações.</p></div>
+</div>
+</section>
+
+<section id="engenharia" style="background: #141414; color: #FFFFFF; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 40px 72px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div class="rv" style="flex: 1 1 420px; min-width: 0">
+<span class="tag tagv" style="display: inline-block; background: #E1000F; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 28px">Engenharia</span>
+<h2 style="margin: 0 0 22px; font-size: 38px; line-height: 1.18; font-weight: 700; letter-spacing: -0.5px">Da central de água gelada ao conforto de cada ambiente</h2>
+<p style="margin: 0 0 32px; font-size: 16px; line-height: 1.8; font-weight: 300; color: #C4C4C4">Projetamos e executamos centrais de água gelada com chillers centrífugos e de mancal magnético, sistemas VRF com condensação a ar e a água, expansão direta e rooftops — sempre escolhendo o sistema mais eficiente para cada obra.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #333">
+<div style="background: #141414; padding: 20px 20px 20px 0"><div style="font-size: 26px; font-weight: 700">Água gelada</div><div style="font-size: 13px; font-weight: 300; color: #A8A8A8; margin-top: 4px">CAG, chillers e fancoils</div></div>
+<div style="background: #141414; padding: 20px"><div style="font-size: 26px; font-weight: 700">VRF</div><div style="font-size: 13px; font-weight: 300; color: #A8A8A8; margin-top: 4px">condensação a ar e a água</div></div>
+<div style="background: #141414; padding: 20px 20px 20px 0"><div style="font-size: 26px; font-weight: 700">Retrofit</div><div style="font-size: 13px; font-weight: 300; color: #A8A8A8; margin-top: 4px">modernização de centrais</div></div>
+<div style="background: #141414; padding: 20px"><div style="font-size: 26px; font-weight: 700">LEED</div><div style="font-size: 13px; font-weight: 300; color: #A8A8A8; margin-top: 4px">obras Gold e Platinum</div></div>
+</div>
+</div>
+<div class="rv" style="flex: 1.1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 190px; gap: 10px">
+<div class="zm" style="grid-row: 1 / 3"><img src="img/cag-1.jpg" alt="Central de água gelada" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="zm"><img src="img/cag-2.jpg" alt="Chillers instalados" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="zm"><img src="img/cag-3.jpg" alt="Unidades de tratamento de ar" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<p style="grid-column: 1 / -1; margin: 4px 0 0; font-size: 12px; font-weight: 300; color: #8E8E8E">Edifício Passeio Paulista — central de água gelada · 1.790 TR · LEED Gold</p>
+</div>
+</div>
+<div style="background: #FFFFFF; padding: 36px 0 40px; overflow: hidden">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #E1000F; text-align: center; margin-bottom: 28px">FABRICANTES COM QUE TRABALHAMOS</div>
+<div class="mq" style="display: flex; align-items: center; width: max-content; gap: 88px; padding-right: 88px">
+<img src="img/fab-carrier.png" alt="Carrier" style="height: 46px; width: auto; display: block">
+<img src="img/fab-daikin.png" alt="Daikin" style="height: 32px; width: auto; display: block">
+<img src="img/fab-trane.png" alt="Trane" style="height: 34px; width: auto; display: block">
+<img src="img/fab-midea.png" alt="Midea" style="height: 44px; width: auto; display: block">
+<img src="img/fab-samsung.png" alt="Samsung" style="height: 22px; width: auto; display: block">
+<img src="img/fab-lg.png" alt="LG" style="height: 40px; width: auto; display: block">
+<img src="img/fab-hitachi.png" alt="Hitachi" style="height: 24px; width: auto; display: block">
+<img src="img/fab-johnson-controls.png" alt="Johnson Controls" style="height: 46px; width: auto; display: block">
+<img src="img/fab-trox.png" alt="TROX" style="height: 28px; width: auto; display: block">
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 88px">
+<img src="img/fab-carrier.png" alt="" style="height: 46px; width: auto; display: block">
+<img src="img/fab-daikin.png" alt="" style="height: 32px; width: auto; display: block">
+<img src="img/fab-trane.png" alt="" style="height: 34px; width: auto; display: block">
+<img src="img/fab-midea.png" alt="" style="height: 44px; width: auto; display: block">
+<img src="img/fab-samsung.png" alt="" style="height: 22px; width: auto; display: block">
+<img src="img/fab-lg.png" alt="" style="height: 40px; width: auto; display: block">
+<img src="img/fab-hitachi.png" alt="" style="height: 24px; width: auto; display: block">
+<img src="img/fab-johnson-controls.png" alt="" style="height: 46px; width: auto; display: block">
+<img src="img/fab-trox.png" alt="" style="height: 28px; width: auto; display: block">
+</div>
+</div>
+</div>
+</section>
+
+<section id="obras" style="background: #F5F5F5">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 40px 56px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px">
+<div><span class="tag tagv" style="display: inline-block; background: #141414; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 24px">Obras concluídas</span><h2 style="margin: 0; font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Empreendimentos que levam nossa assinatura</h2></div>
+<a href="https://isolev.blob.core.windows.net/portifolio/portfolio-isolev-nov26-rev0.pdf" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; color: #E1000F">Ver portfólio completo →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px">
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-santander.jpg" alt="Torre e Teatro Santander" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">VRF · condensação a água</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Torre e Teatro Santander</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">Um dos primeiros VRF com condensação a água do Brasil · 4.125 HP · Daikin · 2012</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-allianz.jpg" alt="Allianz Parque" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">Água gelada + VRF</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Allianz Parque</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">Climatização completa da arena · 940 TR · Hitachi · LEED Gold</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-bradesco.jpg" alt="Edifício Bradesco Vida e Previdência" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">Central de água gelada</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Edifício Bradesco Vida e Previdência</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">HVAC completo · 1.410 TR · LEED Gold</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-brookfield.jpg" alt="Brookfield Towers" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">Chillers centrífugos</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Brookfield Towers</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">Água gelada · 2.560 TR · Trane · LEED Gold · 2017</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-farialima-plaza.jpg" alt="Faria Lima Plaza" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">VRF · condensação a ar</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Faria Lima Plaza</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">Largo da Batata · 1.700 HP · Samsung · LEED Gold · 2021</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-sirio.jpg" alt="Hospital Sírio-Libanês" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">Hospitalar</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Hospital Sírio-Libanês</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">Sistema de ar condicionado · 1.500 TR instalados</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-rochavera.jpg" alt="Rochaverá Torre C" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">Água gelada</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Rochaverá — Torre C</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">1.700 TR · Johnson Controls · 2012</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-hilton.jpg" alt="Hotel Hilton Morumbi" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">Retrofit</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Hotel Hilton Morumbi</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">Central de água gelada com projeto ISOLEV · 1.050 TR · Carrier · 2022</p></div></article>
+<article class="card rv" style="position: relative; background: #FFFFFF"><div class="zm" style="position: relative"><img src="img/obra-jk180.jpg" alt="Edifício JK 180" style="width: 100%; height: 260px; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 16px; background: #141414; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 0 4px 4px 0">VRF</span></div><div class="bar" style="height: 3px; width: 48px; background: #E1000F"></div><div style="padding: 22px 24px 28px"><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Edifício JK 180</h3><p style="margin: 0; font-size: 14px; line-height: 1.7; font-weight: 300; color: #555">950 HP · Daikin · LEED Gold</p></div></article>
+</div>
+</div>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 104px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px">
+<div><span class="tag tagv" style="display: inline-block; background: #E1000F; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 20px">Obras em execução</span><h2 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.3px">O que estamos construindo agora</h2></div>
+<span style="font-size: 13px; font-weight: 500; color: #777">Arraste para ver mais →</span>
+</div>
+<div class="snap" style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 18px">
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-pnu.jpg" alt="PNU — Nações Unidas" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">PNU — Nações Unidas</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">WTorre · VRF-Ar · 5.300 HP · Midea · LEED Gold</p></div></article>
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-hardrock.jpg" alt="Hard Rock Hotel Fortaleza" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Hard Rock — Fortaleza/CE</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">Água gelada e VRF · 1.200 TR + 2.200 HP</p></div></article>
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-itacema.jpg" alt="Edifício Itacema" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Edifício Itacema</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">IDEA ZARVOS · 600 HP · Daikin · LEED Gold</p></div></article>
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-sirio.jpg" alt="Hospital Sírio-Libanês" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Hospital Sírio-Libanês</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">Rocontec · 300 TR · Daikin</p></div></article>
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-intercontinental.jpg" alt="Hotel Intercontinental São Paulo" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Retrofit — Hotel Intercontinental</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">São Paulo · 800 HP · Midea</p></div></article>
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-pinheiros.jpg" alt="HSI Pinheiros" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">HSI Pinheiros</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">Rocontec · VRF-Ar · 900 HP · Samsung · LEED Gold</p></div></article>
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-capote.jpg" alt="Edifício Capote Par" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Edifício Capote Par</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">IDEA ZARVOS · VRF-Ar · 1.050 HP · LEED Gold</p></div></article>
+<article class="zm" style="flex: 0 0 280px; position: relative; height: 400px; background: #222"><img src="img/exec-leblon.jpg" alt="HSI Oi Leblon" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff"><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">HSI — Oi Leblon</h3><p style="margin: 0; font-size: 12.5px; line-height: 1.6; font-weight: 300">VRF-Ar · 1.250 HP · LG · LEED Gold</p></div></article>
+</div>
+</div>
+</section>
+
+<section id="ferrovias" style="background: #0F0F0F; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px">
+<div style="flex: 1 1 520px"><span class="tag tagv" style="display: inline-block; background: #E1000F; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 26px">Ferrovias</span><h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.6px">Climatização e ventilação dos vagões Alstom no Brasil e na América do Sul</h2></div>
+<p style="flex: 1 1 340px; margin: 0; font-size: 16px; line-height: 1.8; font-weight: 300; color: #BDBDBD">Do Metrô de São Paulo ao de Santiago, nossos sistemas estão a bordo de mais de 840 vagões — e agora também no Monotrilho da Linha 17.</p>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px">
+<figure class="zm" style="flex: 1.71 1 420px; aspect-ratio: 1069 / 625; margin: 0; position: relative"><img src="img/monotrilho.jpg" alt="Monotrilho da Linha 17 — São Paulo" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; bottom: 0; right: 0; padding: 40px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); font-size: 13px; font-weight: 500">Monotrilho — Linha 17, São Paulo · em execução</figcaption></figure>
+<figure class="zm" style="flex: 1.93 1 420px; aspect-ratio: 1019 / 528; margin: 0; position: relative"><img src="img/trem-santiago.jpg" alt="Metrô de Santiago, Chile" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; bottom: 0; right: 0; padding: 40px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); font-size: 13px; font-weight: 500">Metrô de Santiago — Chile</figcaption></figure>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 64px">
+<figure class="zm" style="flex: 1.87 1 420px; aspect-ratio: 720 / 386; margin: 0; position: relative"><img src="img/trem-linha1.jpg" alt="Linha 1 do Metrô de São Paulo" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; bottom: 0; right: 0; padding: 40px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); font-size: 13px; font-weight: 500">Linha 1 do Metrô — São Paulo</figcaption></figure>
+<figure class="zm" style="flex: 1.78 1 420px; aspect-ratio: 760 / 428; margin: 0; position: relative"><img src="img/trem-linha3.jpg" alt="Linha 3 do Metrô de São Paulo" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; bottom: 0; right: 0; padding: 40px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); font-size: 13px; font-weight: 500">Linha 3 do Metrô — São Paulo</figcaption></figure>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 56px">
+<div class="rv"><h3 style="margin: 0 0 22px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #E1000F">VENTILAÇÃO E EXAUSTÃO · VAGÕES</h3>
+<div style="display: grid; gap: 16px; font-size: 14px">
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Metrô Santiago — Linhas 2 e 4</span><strong>301</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 100%; background: #E1000F"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Metrô de São Paulo — Linha 1</span><strong>275</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 91.4%; background: #E1000F"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Metrovías — Buenos Aires</span><strong>80</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 26.6%; background: #E1000F"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Metrô DF — Brasília</span><strong>80</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 26.6%; background: #E1000F"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Metrô de Belo Horizonte</span><strong>50</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 16.6%; background: #E1000F"></div></div></div>
+</div></div>
+<div class="rv"><h3 style="margin: 0 0 22px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #E1000F">AR CONDICIONADO · VAGÕES</h3>
+<div style="display: grid; gap: 16px; font-size: 14px">
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Metrô de São Paulo — Linhas 1 e 3</span><strong>17</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 100%; background: #FFFFFF"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Metrô Argentino — Projeto Base</span><strong>17</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 100%; background: #FFFFFF"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Trensurb — Rio Grande do Sul</span><strong>15</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 88%; background: #FFFFFF"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 7px"><span>Projeto Central — Rio de Janeiro</span><strong>6</strong></div><div style="height: 6px; background: #262626"><div class="grow" style="height: 100%; width: 35%; background: #FFFFFF"></div></div></div>
+<div style="font-size: 13px; font-weight: 300; color: #9A9A9A; padding-top: 6px">Monotrilho Linha 17: VRF-Ar · 600 HP para pátios e estações + ventilação · LEED Gold</div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section id="usinas" style="background: #FFFFFF; position: relative; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 40px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div class="rv" style="flex: 1 1 400px; min-width: 0">
+<span class="tag tagv" style="display: inline-block; background: #141414; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 26px">Infraestrutura</span>
+<h2 style="margin: 0 0 18px; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px">Usinas hidrelétricas e túneis</h2>
+<p style="margin: 0 0 32px; font-size: 16px; line-height: 1.8; font-weight: 300; color: #4A4A4A">Sistemas de ventilação e exaustão mecânica para algumas das maiores usinas do continente.</p>
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #ECECEC">
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Acaray</strong> · Paraguai</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">BARDELLA</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Palmar</strong> · Uruguai</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">MENDES JUNIOR</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Ilha Solteira</strong> · SP</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">CESP</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Jupiá</strong> · SP</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">CESP</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Três Irmãos</strong> · SP</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">CESP</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Moxotó</strong> · Bahia</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">CHESF</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Xingó</strong> · Alagoas</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">CHESF</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ECECEC; font-size: 15px"><span><strong style="font-weight: 600">Túnel Rio Pinheiros</strong> · SP</span><span style="font-size: 12px; font-weight: 600; color: #E1000F">CHESF</span></li>
+</ol>
+</div>
+<div class="rv" style="flex: 1.3 1 520px; min-width: 0; position: relative">
+<div aria-hidden="true" style="position: absolute; left: -24px; top: -20px; width: 45%; height: 2px; background: #E1000F"></div>
+<div aria-hidden="true" style="position: absolute; right: -20px; bottom: -24px; width: 2px; height: 50%; background: #E1000F"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<figure class="zm" style="margin: 0; position: relative; aspect-ratio: 760 / 474"><img src="img/usina-xingo.jpg" alt="Usina Hidrelétrica de Xingó" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 14px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: #fff; font-size: 12.5px; font-weight: 600">Xingó — Alagoas</figcaption></figure>
+<figure class="zm" style="margin: 0; position: relative; aspect-ratio: 760 / 474"><img src="img/usina-acaray.jpg" alt="Usina Hidrelétrica de Acaray" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 14px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: #fff; font-size: 12.5px; font-weight: 600">Acaray — Paraguai</figcaption></figure>
+<figure class="zm" style="margin: 0; position: relative; aspect-ratio: 760 / 474"><img src="img/usina-ilha-solteira.jpg" alt="Usina Hidrelétrica de Ilha Solteira" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 14px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: #fff; font-size: 12.5px; font-weight: 600">Ilha Solteira — São Paulo</figcaption></figure>
+<figure class="zm" style="margin: 0; position: relative; aspect-ratio: 760 / 474"><img src="img/usina-tres-irmaos.jpg" alt="Usina Três Irmãos" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 14px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: #fff; font-size: 12.5px; font-weight: 600">Três Irmãos — São Paulo</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section id="clientes" style="background: #F5F5F5">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 40px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div class="rv" style="flex: 1 1 300px"><span class="tag tagv" style="display: inline-block; background: #141414; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 0 6px 6px 0; margin-bottom: 24px">Clientes</span><h2 style="margin: 0 0 16px; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px">Quem confia em nosso trabalho</h2><p style="margin: 0; font-size: 16px; font-weight: 300; color: #555">Conheça alguns de nossos clientes.</p></div>
+<div class="rv" style="flex: 2 1 640px; min-width: 0; background: #FFFFFF; padding: 24px"><img src="img/clientes.jpg" alt="Clientes: Allianz Parque, Alstom, Bradesco, Santander, Monto, Rocontec, WTorre, Brookfield, Matec, Amazon, VCI, Hard Rock Hotel, Leroy Merlin, BN Engenharia, Racional, Center Norte, Globo, Sírio-Libanês, Fonseca &amp; Mercadante e Metrô" style="width: 100%; height: auto; display: block"></div>
+</div>
+</section>
+
+<section id="contato" style="background: #141414; color: #FFFFFF; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 240px; height: 280px; background: #E1000F; clip-path: polygon(0 0, 100% 100%, 0 100%)"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 104px 40px; display: flex; flex-wrap: wrap; gap: 72px">
+<div class="rv" style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0 0 20px; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px">Vamos conversar sobre a sua obra</h2>
+<p style="margin: 0 0 40px; font-size: 16px; line-height: 1.7; font-weight: 300; color: #BDBDBD">Nossa equipe comercial avalia o seu projeto e indica o sistema mais eficiente.</p>
+<div style="display: grid; gap: 16px; font-size: 16px">
+<a href="tel:+551156148877" style="display: flex; align-items: center; gap: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>(11) 5614-8877</a>
+<a href="mailto:comercial@isolev.com.br" style="display: flex; align-items: center; gap: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>comercial@isolev.com.br</a>
+<a href="mailto:isolev@isolev.com.br" style="display: flex; align-items: center; gap: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>isolev@isolev.com.br</a>
+<div style="display: flex; align-items: flex-start; gap: 14px; font-weight: 300; color: #DADADA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Av. Dilermando Reis, 160 — Jardim Ubirajara, São Paulo/SP · 04458-030</div>
+</div>
+</div>
+<form id="contato-form" class="rv" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; color: #141414; padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600">Nome<input name="nome" autocomplete="name" required style="height: 46px; border: 1px solid #D6D6D6; padding: 0 14px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600">Empresa<input name="empresa" style="height: 46px; border: 1px solid #D6D6D6; padding: 0 14px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600">E-mail<input name="email" type="email" autocomplete="email" style="height: 46px; border: 1px solid #D6D6D6; padding: 0 14px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600">Telefone<input name="telefone" type="tel" autocomplete="tel" style="height: 46px; border: 1px solid #D6D6D6; padding: 0 14px; font: inherit; font-weight: 400"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600">Mensagem<textarea name="mensagem" required style="height: 110px; border: 1px solid #D6D6D6; padding: 12px 14px; font: inherit; font-weight: 400; resize: vertical"></textarea></label>
+<button type="submit" style="grid-column: 1 / -1; height: 54px; background: #E1000F; color: #FFFFFF; border: 0; font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer">Enviar mensagem</button>
+</form>
+</div>
+</section>
+
+<footer style="background: #0C0C0C; color: #9A9A9A; font-size: 13px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<img src="img/logo-isolev-branco.png" alt="Grupo ISOLEV" style="height: 40px">
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 28px"><a href="mailto:isolev@isolev.com.br?subject=Trabalhe%20conosco">Trabalhe conosco</a><a href="https://isolev.blob.core.windows.net/portifolio/portfolio-isolev-nov26-rev0.pdf" target="_blank" rel="noopener">Portfólio</a><a href="https://www.instagram.com/grupoisolev/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/grupoisolev/" target="_blank" rel="noopener">LinkedIn</a></nav>
+<span>© 2026 Isolev Soluções em Climatização LTDA</span>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+  // contagem dos números
+  var els=document.querySelectorAll('[data-count]');
+  if(els.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.textContent='0'});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return; io.unobserve(en.target);
+        var el=en.target,to=+el.dataset.count,t0=performance.now(),d=2000;
+        (function tick(now){var p=Math.min(1,(now-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+      });
+    },{threshold:.4});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+
+  // parallax do mosaico: rolagem
+  (function(){
+    var hero=document.getElementById('inicio');
+    if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var fine=false; // movimento pelo mouse desligado: só a rolagem, como no celular
+    var mx=0,my=0,cx=0,cy=0,sp=0,cs=0,run=false;
+    function loop(){
+      cx+=(mx-cx)*.08; cy+=(my-cy)*.08; cs+=(sp-cs)*.15;
+      var px=0, py=cs*60, lx=px, ly=py; // fotos e linhas se movem juntas
+      hero.style.setProperty('--px',px.toFixed(2)+'px'); hero.style.setProperty('--py',py.toFixed(2)+'px');
+      hero.style.setProperty('--lx',lx.toFixed(2)+'px'); hero.style.setProperty('--ly',ly.toFixed(2)+'px');
+      if(Math.abs(mx-cx)>.001||Math.abs(my-cy)>.001||Math.abs(sp-cs)>.001){requestAnimationFrame(loop)}else{run=false}
+    }
+    function kick(){if(!run){run=true;requestAnimationFrame(loop)}}
+    if(fine){
+      hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();mx=((e.clientX-r.left)/r.width)*2-1;my=((e.clientY-r.top)/r.height)*2-1;kick()});
+      hero.addEventListener('mouseleave',function(){mx=0;my=0;kick()});
+    }
+    function onScroll(){var r=hero.getBoundingClientRect();sp=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));kick()}
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  })();
+  // menu do celular
+  var mb=document.querySelector('.mbtn'),root=document.documentElement;
+  if(mb){
+    var close=function(){root.classList.remove('menu-open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu')};
+    mb.addEventListener('click',function(){var o=root.classList.toggle('menu-open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+    document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',close)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  }
+  // formulário: monta um e-mail para a equipe comercial
+  var f=document.getElementById('contato-form');
+  if(f)f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim()};
+    var corpo='Nome: '+v('nome')+'\nEmpresa: '+v('empresa')+'\nE-mail: '+v('email')+'\nTelefone: '+v('telefone')+'\n\n'+v('mensagem');
+    location.href='mailto:comercial@isolev.com.br?subject='+encodeURIComponent('Contato pelo site — '+(v('empresa')||v('nome')))+'&body='+encodeURIComponent(corpo);
+  });
+})();
+</script>
+</body>
+</html>

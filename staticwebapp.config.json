@@ -1,0 +1,45 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/img/*",
+      "*.{png,jpg,webp,ico,css,js,pdf}"
+    ]
+  },
+  "routes": [
+    {
+      "route": "/contato",
+      "redirect": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "route": "/alstom",
+      "redirect": "/#ferrovias",
+      "statusCode": 301
+    },
+    {
+      "route": "/trabalheconosco",
+      "redirect": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "route": "/politicadeprivacidade",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/img/*",
+      "headers": {
+        "cache-control": "public, max-age=2592000, immutable"
+      }
+    }
+  ],
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "mimeTypes": {
+    ".webp": "image/webp"
+  }
+}
