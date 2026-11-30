@@ -3,10 +3,35 @@
     "rewrite": "/index.html",
     "exclude": [
       "/img/*",
+      "/api/*",
       "*.{png,jpg,webp,ico,css,js,pdf}"
     ]
   },
   "routes": [
+    {
+      "route": "/trabalhe-conosco",
+      "rewrite": "/trabalhe-conosco.html"
+    },
+    {
+      "route": "/privacidade",
+      "rewrite": "/privacidade.html"
+    },
+    {
+      "route": "/trabalheconosco",
+      "redirect": "/trabalhe-conosco",
+      "statusCode": 301
+    },
+    {
+      "route": "/politicadeprivacidade",
+      "redirect": "/privacidade",
+      "statusCode": 301
+    },
+    {
+      "route": "/api/*",
+      "headers": {
+        "cache-control": "no-store"
+      }
+    },
     {
       "route": "/contato",
       "redirect": "/#contato",
@@ -15,16 +40,6 @@
     {
       "route": "/alstom",
       "redirect": "/#ferrovias",
-      "statusCode": 301
-    },
-    {
-      "route": "/trabalheconosco",
-      "redirect": "/#contato",
-      "statusCode": 301
-    },
-    {
-      "route": "/politicadeprivacidade",
-      "redirect": "/",
       "statusCode": 301
     },
     {
@@ -41,5 +56,8 @@
   },
   "mimeTypes": {
     ".webp": "image/webp"
+  },
+  "platform": {
+    "apiRuntime": "node:20"
   }
 }

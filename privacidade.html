@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="versao" content="1.1.0 · 30/11/2026">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — Grupo ISOLEV</title>
+<meta name="description" content="Como o Grupo ISOLEV trata os dados pessoais recebidos pelo site, conforme a LGPD.">
+<link rel="canonical" href="https://www.isolev.com.br/privacidade">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Política de Privacidade — Grupo ISOLEV">
+<meta property="og:description" content="Como o Grupo ISOLEV trata os dados pessoais recebidos pelo site.">
+<meta property="og:image" content="https://www.isolev.com.br/img/og-isolev.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#141414;font-family:Montserrat,system-ui,sans-serif;font-weight:400;overflow-x:hidden}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+a{color:inherit;text-decoration:none}a:hover{color:#E1000F}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #ECECEC}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+header img{height:50px;display:block}
+.back{font-size:12.5px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.back::before{content:"←";color:#E1000F;font-size:16px}
+.tag{position:relative;display:inline-block;background:#141414;color:#fff;font-size:13px;font-weight:500;padding:7px 16px;border-radius:0 6px 6px 0;margin-bottom:28px}
+.tag::before{content:"";position:absolute;top:0;bottom:0;right:calc(100% - 1px);width:100vw;background:inherit}
+@keyframes tagin{from{transform:translateX(-100vw)}to{transform:none}}
+.tag{animation:tagin 1.2s .2s cubic-bezier(.7,0,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.up{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}
+.hero{position:relative;overflow:hidden;background:#141414;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:88px;padding-bottom:88px}
+.hero h1{margin:0 0 20px;font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-1px}
+.hero p{margin:0 0 14px;font-size:17px;line-height:1.75;font-weight:300;color:#C9C9C9;max-width:560px}
+.hero .ph{position:relative;aspect-ratio:4/3}
+.hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .ph::before{content:"";position:absolute;left:-28px;top:-28px;width:60%;height:2px;background:#E1000F}
+.hero .ph::after{content:"";position:absolute;right:-28px;bottom:-28px;width:2px;height:60%;background:#E1000F}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #2A2A2A;margin-top:36px}
+.why div{padding:22px 20px 0 0}
+.why b{display:block;font-size:28px;font-weight:700;color:#fff}
+.why span{font-size:13px;color:#9A9A9A;line-height:1.5}
+main.form{background:#F5F5F5}
+main.form .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:72px;padding-top:96px;padding-bottom:104px}
+.side h2{margin:0 0 18px;font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.5px}
+.side p{margin:0 0 18px;font-size:15px;line-height:1.75;font-weight:300;color:#555}
+.side ol{margin:28px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:18px}
+.side li{counter-increment:s;display:flex;gap:16px;font-size:14px;line-height:1.6;color:#333}
+.side li::before{content:counter(s,decimal-leading-zero);font-weight:700;color:#E1000F;font-size:15px;min-width:26px}
+form{background:#fff;padding:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;position:relative}
+form::before{content:"";position:absolute;left:0;top:0;width:96px;height:4px;background:#E1000F}
+label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600}
+label small{font-weight:400;color:#8E8E8E}
+.full{grid-column:1/-1}
+input,select,textarea{height:48px;border:1px solid #D6D6D6;padding:0 14px;font:inherit;font-weight:400;font-size:15px;background:#fff;color:#141414;border-radius:0;width:100%}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#E1000F 50%),linear-gradient(135deg,#E1000F 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:40px}
+textarea{height:120px;padding:12px 14px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #141414;outline-offset:-1px;border-color:#141414}
+.drop{grid-column:1/-1;border:1.5px dashed #BDBDBD;padding:26px;display:flex;align-items:center;gap:20px;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:#E1000F;background:#FFF6F6}
+.drop svg{flex:none}
+.drop strong{display:block;font-size:15px;font-weight:600}
+.drop span{font-size:13px;color:#8E8E8E;font-weight:400}
+.drop.ok{border-style:solid;border-color:#141414}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.check{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;font-size:13px;line-height:1.6;color:#444}
+.check input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#E1000F}
+.check a{color:#E1000F;text-decoration:underline}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+button{grid-column:1/-1;height:56px;background:#E1000F;color:#fff;border:0;font:inherit;font-size:15px;font-weight:600;letter-spacing:.5px;cursor:pointer;transition:background .2s}
+button:hover{background:#B8000C}button:disabled{background:#8E8E8E;cursor:wait}
+.msg{grid-column:1/-1;font-size:14px;line-height:1.6;padding:14px 16px;display:none}
+.msg.err{display:block;background:#FDECEC;color:#9A0009}
+.done{display:none;grid-column:1/-1;text-align:center;padding:40px 10px}
+.done h3{font-size:28px;margin:18px 0 10px}
+.done p{color:#555;font-weight:300;line-height:1.7;margin:0 auto;max-width:440px}
+form.sent>*:not(.done){display:none}form.sent .done{display:block}
+footer{background:#0C0C0C;color:#9A9A9A;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-top:40px;padding-bottom:40px}
+footer nav{display:flex;flex-wrap:wrap;gap:28px}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  header img{height:40px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px;padding-top:56px;padding-bottom:64px}
+  .hero .ph{order:-1}
+  .hero .ph::before{left:-12px;top:-14px}.hero .ph::after{right:-12px;bottom:-14px}
+  .hero h1{font-size:36px}.hero p{font-size:15px}
+  .why b{font-size:22px}.why span{font-size:12px}
+  main.form .wrap{grid-template-columns:1fr;gap:40px;padding-top:56px;padding-bottom:64px}
+  .side h2{font-size:27px}
+  form{grid-template-columns:1fr;padding:28px 20px;gap:16px}
+  .drop{padding:20px;gap:14px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.doc{max-width:820px;margin:0 auto;padding:72px 40px 104px}
+.doc h1{font-size:44px;line-height:1.1;margin:0 0 12px;letter-spacing:-1px}
+.doc .upd{color:#8E8E8E;font-size:13px;margin:0 0 40px}
+.doc h2{font-size:21px;margin:40px 0 12px;padding-left:14px;border-left:3px solid #E1000F}
+.doc p,.doc li{font-size:15.5px;line-height:1.8;color:#333;font-weight:400}
+.doc ul{padding-left:20px}
+.doc a{color:#E1000F;text-decoration:underline}
+@media (max-width:900px){.doc{padding:44px 20px 64px}.doc h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a href="/" aria-label="Grupo ISOLEV — início"><img src="img/logo-isolev.png" alt="Grupo ISOLEV — Ar condicionado e ventilação"></a>
+<a class="back" href="/">Voltar ao site</a>
+</div>
+</header>
+<main class="doc">
+<span class="tag">Privacidade</span>
+<h1>Política de Privacidade</h1>
+<p class="upd">Atualizada em 30 de novembro de 2026</p>
+
+<p>Esta política explica como a <b>Isolev Soluções em Climatização LTDA</b> ("Grupo ISOLEV"), com sede na Av. Dilermando Reis, 160, São Paulo/SP, trata os dados pessoais recebidos pelo site www.isolev.com.br, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+
+<h2>Quais dados coletamos</h2>
+<ul>
+<li><b>Trabalhe conosco:</b> nome, e-mail, telefone, cidade/UF, área de interesse, cargo pretendido, perfil do LinkedIn, a mensagem que você escrever e o currículo enviado.</li>
+<li><b>Contato comercial:</b> nome, empresa, e-mail, telefone e a mensagem enviada.</li>
+<li><b>Dados técnicos de acesso:</b> endereço IP e informações do navegador, registrados automaticamente pela infraestrutura de hospedagem para segurança e prevenção de abusos.</li>
+</ul>
+<p>O site não usa cookies de publicidade nem ferramentas de rastreamento.</p>
+
+<h2>Para que usamos</h2>
+<ul>
+<li>Avaliar candidaturas e entrar em contato sobre processos seletivos, atuais ou futuros.</li>
+<li>Responder pedidos de orçamento, dúvidas e contatos comerciais.</li>
+<li>Manter a segurança do site e evitar envios automáticos (spam).</li>
+</ul>
+<p>As bases legais são o seu <b>consentimento</b>, dado no formulário de currículo, os <b>procedimentos preliminares a um contrato</b>, no caso de contatos comerciais, e o <b>legítimo interesse</b> na segurança do site.</p>
+
+<h2>Por quanto tempo guardamos</h2>
+<p>Os currículos e os dados enviados pelo formulário "Trabalhe conosco" ficam guardados por até <b>12 meses</b> e depois são apagados automaticamente. Se você for contratado, os dados passam a seguir as regras do contrato de trabalho. Mensagens comerciais são mantidas pelo tempo necessário ao atendimento e às obrigações legais.</p>
+
+<h2>Com quem compartilhamos</h2>
+<p>Os dados são acessados apenas pelas equipes do Grupo ISOLEV responsáveis pelo atendimento (Recursos Humanos e Comercial). Usamos serviços da <b>Microsoft</b> (hospedagem do site no Azure, armazenamento e e-mail corporativo no Microsoft 365), que tratam os dados em nosso nome e sob nossas instruções. As fontes do site são carregadas do Google Fonts, que recebe o endereço IP do visitante. Não vendemos nem cedemos dados pessoais a terceiros.</p>
+
+<h2>Como protegemos</h2>
+<p>Os currículos são guardados em armazenamento privado, sem acesso público, e a comunicação com o site é sempre criptografada (HTTPS). O acesso interno é restrito às pessoas que precisam dos dados para o atendimento.</p>
+
+<h2>Seus direitos</h2>
+<p>Você pode, a qualquer momento, pedir a confirmação de que tratamos seus dados, o acesso a eles, a correção, a exclusão, a revogação do consentimento e as demais medidas previstas no art. 18 da LGPD. Para isso, escreva para:</p>
+<ul>
+<li>Currículos e processos seletivos: <a href="mailto:rh@isolev.com.br">rh@isolev.com.br</a></li>
+<li>Demais assuntos: <a href="mailto:isolev@isolev.com.br">isolev@isolev.com.br</a></li>
+</ul>
+<p>Respondemos em até 15 dias. Se não ficar satisfeito, você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+<h2>Alterações</h2>
+<p>Esta política pode ser atualizada. A data da última versão aparece no topo da página.</p>
+</main>
+<footer>
+<div class="wrap">
+<img src="img/logo-isolev-branco.png" alt="Grupo ISOLEV" style="height:40px">
+<nav aria-label="Rodapé"><a href="/">Início</a><a href="/privacidade">Política de Privacidade</a><a href="https://www.instagram.com/grupoisolev/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/grupoisolev/" target="_blank" rel="noopener">LinkedIn</a></nav>
+<span>© 2026 Isolev Soluções em Climatização LTDA</span>
+</div>
+</footer>
+</body>
+</html>

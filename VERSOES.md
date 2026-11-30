@@ -11,6 +11,7 @@ Para voltar a uma versão anterior: Releases → escolher a versão → baixar o
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.1.0 | 30/11/2026 | Nova página Trabalhe conosco (/trabalhe-conosco): formulário com currículo, guardado no Blob privado (contêiner curriculos, apagado após 12 meses) e enviado ao rh@ pela caixa nao-responda@, com confirmação ao candidato. Nova página Política de Privacidade (/privacidade). Links antigos do Wix redirecionados. Primeira função (pasta api). |
 | 1.0.3 | 30/11/2026 | Fabricantes: rolagem refeita sem a rolagem nativa do navegador (que travava no iPhone). Roda sozinha, acompanha o dedo ao arrastar, ganha embalo ao soltar e para enquanto se segura. Área de toque maior. |
 | 1.0.2 | 30/11/2026 | Celular: a página não escorrega mais para os lados ao rolar (menu lateral e imagens contidos na tela). Fabricantes: continuam rodando sozinhos, mas agora dá para arrastar com o dedo (ou mouse) e param enquanto você segura. |
 | 1.0.1 | 30/11/2026 | Botões "Portfólio" passam a abrir o PORTFOLIO-ISOLEV-NOV26-R1.pdf. Versão marcada no código (meta "versao"). Criado este controle de versões. |
@@ -22,3 +23,8 @@ Para voltar a uma versão anterior: Releases → escolher a versão → baixar o
 2. Acrescentar uma linha no topo da tabela acima.
 3. Atualizar a versão no `index.html` (linha `<meta name="versao" ...>`).
 4. Em **Releases → Draft a new release**, criar a tag `v1.0.2` na branch `main`, título `v1.0.2 — resumo`, e publicar.
+
+## Manutenção programada
+
+- **Segredo do envio de e-mail** (app "Site ISOLEV - envio de e-mail"): vence em **nov/2028**. Renovar e atualizar `GRAPH_CLIENT_SECRET` no Static Web App.
+- **SAS do contêiner de currículos**: vence em **nov/2031**. Gerar outro e atualizar `CV_SAS`.
