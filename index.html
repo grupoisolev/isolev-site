@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="1.0.2 · 30/11/2026">
+<meta name="versao" content="1.0.3 · 30/11/2026">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grupo ISOLEV — Ar condicionado e ventilação desde 1962</title>
 <meta name="description" content="Há 64 anos o Grupo ISOLEV projeta e instala sistemas de ar condicionado, ventilação e exaustão mecânica, pressurização de escadas e extração de fumaça para grandes obras no Brasil e na América do Sul.">
@@ -145,10 +145,11 @@ footer > div{flex-direction:column;align-items:flex-start!important;padding:32px
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* fabricantes: roda sozinho, mas aceita arrastar com o dedo; para ao segurar */
-.mqs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
-.mqs::-webkit-scrollbar{display:none}
-.mqs img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+/* fabricantes: roda sozinho, arrasta com o dedo/mouse, para ao segurar */
+.mqs{overflow:hidden;touch-action:pan-y;padding:18px 0;margin:-18px 0;cursor:grab;-webkit-user-select:none;user-select:none}
+.mqs.drag{cursor:grabbing}
+.mqi{will-change:transform}
+.mqs img{-webkit-user-drag:none;pointer-events:none}
 /* nada vaza para os lados */
 html,body{overflow-x:hidden}
 @supports (overflow-x:clip){html,body{overflow-x:clip}}
@@ -545,31 +546,45 @@ body{overflow-x:hidden}
 </script>
 
 <script>
-// fabricantes: rolagem automática + arrastar com o dedo/mouse; segurar pausa
+// fabricantes: movimento por transform (sem scroll nativo) + arrastar com inércia; segurar pausa
 (function(){
-  var s=document.getElementById('fabricantes'); if(!s) return;
+  var box=document.getElementById('fabricantes'); if(!box) return;
+  var tr=box.querySelector('.mqi');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var pos=0, hold=false, resumeAt=0, last=performance.now(), speed=40; // px/s
-  function half(){return s.scrollWidth/2}
-  function wrap(){var h=half(); if(h<=0)return; if(s.scrollLeft>=h){s.scrollLeft-=h} else if(s.scrollLeft<=0){s.scrollLeft+=h} pos=s.scrollLeft}
-  s.scrollLeft=1; pos=1;
-  function pause(){hold=true}
-  function release(){hold=false; resumeAt=performance.now()+1200}
-  s.addEventListener('touchstart',pause,{passive:true});
-  s.addEventListener('touchend',release,{passive:true});
-  s.addEventListener('touchcancel',release,{passive:true});
-  // mouse: arrastar no computador
-  var down=false,sx=0,sl=0;
-  s.addEventListener('mousedown',function(e){down=true;pause();sx=e.clientX;sl=s.scrollLeft;s.style.cursor='grabbing';e.preventDefault()});
-  addEventListener('mousemove',function(e){if(!down)return;s.scrollLeft=sl-(e.clientX-sx);wrap()});
-  addEventListener('mouseup',function(){if(!down)return;down=false;s.style.cursor='';release()});
-  s.addEventListener('mouseenter',function(){if(!down)hold=true});
-  s.addEventListener('mouseleave',function(){if(!down)release()});
-  s.addEventListener('scroll',function(){ if(hold||performance.now()<resumeAt){wrap()} },{passive:true});
+  var BASE=reduce?0:-40;            // px/s (negativo = para a esquerda)
+  var x=0, v=BASE, drag=false, hover=false, lastX=0, lastT=0, vel=0, id=null;
+  function H(){return tr.scrollWidth/2}
+  function wrap(){var h=H(); if(h>0){ while(x<=-h)x+=h; while(x>0)x-=h; }}
+  function draw(){tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)'}
+  box.addEventListener('pointerdown',function(e){
+    drag=true; id=e.pointerId; lastX=e.clientX; lastT=performance.now(); vel=0; v=0;
+    box.classList.add('drag'); try{box.setPointerCapture(id)}catch(_){}
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==id) return;
+    var t=performance.now(), dx=e.clientX-lastX, dt=Math.max(t-lastT,1);
+    x+=dx; wrap(); draw();
+    vel=0.8*(dx/dt*1000)+0.2*vel; lastX=e.clientX; lastT=t;
+  });
+  function end(e){
+    if(!drag||(e&&e.pointerId!==id)) return;
+    drag=false; box.classList.remove('drag');
+    if(performance.now()-lastT>120) vel=0;          // segurou parado: sem embalo
+    v=Math.max(-3000,Math.min(3000,vel));
+  }
+  box.addEventListener('pointerup',end);
+  box.addEventListener('pointercancel',end);
+  box.addEventListener('lostpointercapture',end);
+  box.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') hover=true });
+  box.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') hover=false });
+  var last=performance.now();
   function tick(t){
-    var dt=Math.min(t-last,64)/1000; last=t;
-    if(!reduce && !hold && t>=resumeAt){ pos+=speed*dt; s.scrollLeft=pos; if(Math.abs(s.scrollLeft-pos)>2) pos=s.scrollLeft; wrap() }
-    else pos=s.scrollLeft;
+    var dt=Math.min(t-last,50)/1000; last=t;
+    if(!drag){
+      var target=hover?0:BASE;
+      v+= (target-v)*Math.min(1,dt*2.2);            // embalo vai voltando ao ritmo normal
+      x+=v*dt; wrap(); draw();
+    }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

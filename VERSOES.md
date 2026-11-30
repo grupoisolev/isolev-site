@@ -11,6 +11,7 @@ Para voltar a uma versão anterior: Releases → escolher a versão → baixar o
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.0.3 | 30/11/2026 | Fabricantes: rolagem refeita sem a rolagem nativa do navegador (que travava no iPhone). Roda sozinha, acompanha o dedo ao arrastar, ganha embalo ao soltar e para enquanto se segura. Área de toque maior. |
 | 1.0.2 | 30/11/2026 | Celular: a página não escorrega mais para os lados ao rolar (menu lateral e imagens contidos na tela). Fabricantes: continuam rodando sozinhos, mas agora dá para arrastar com o dedo (ou mouse) e param enquanto você segura. |
 | 1.0.1 | 30/11/2026 | Botões "Portfólio" passam a abrir o PORTFOLIO-ISOLEV-NOV26-R1.pdf. Versão marcada no código (meta "versao"). Criado este controle de versões. |
 | 1.0.0 | 30/11/2026 | Site inicial: novo layout institucional, mosaico animado com parallax, versão celular, publicação automática no Azure Static Web Apps. |
