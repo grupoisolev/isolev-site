@@ -44,18 +44,39 @@ a{color:inherit;text-decoration:none}a:hover{color:#E1000F}
 
 
 /* cada foto do mosaico com zoom lento dentro da própria moldura */
-.tl{position:absolute;overflow:hidden;-webkit-mask-image:url(img/mosaico.webp);mask-image:url(img/mosaico.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;translate:var(--px,0px) var(--py,0px)}
-.ti{position:absolute;inset:0;background-image:url(img/mosaico.webp);background-repeat:no-repeat;animation:tz 12s ease-in-out infinite alternate;will-change:transform}
+.tl{position:absolute;overflow:hidden}
+.ti{display:block;width:100%;height:100%;animation:tz 12s ease-in-out infinite alternate}
 @keyframes tz{from{transform:scale(1)}to{transform:scale(1.09)}}
 @media (prefers-reduced-motion:reduce){.ti{animation:none}}
 /* parallax do mosaico: fotos e linhas como um bloco só */
 #inicio .kb{animation:kb 24s ease-in-out infinite alternate,floaty 7s ease-in-out infinite alternate}
 @keyframes floaty{from{translate:0 -5px}to{translate:0 5px}}
 
-#inicio .slh,#inicio .slv{translate:var(--lx,0px) var(--ly,0px)}
-#inicio img[src="img/mosaico.webp"]{translate:var(--px,0px) var(--py,0px);will-change:translate}
 /* ---------- desktop: elementos só do celular ficam ocultos ---------- */
 .mbtn,.mnav,.mbar{display:none}
+/* ---------- tablet e notebook pequeno: menu em gaveta lateral ---------- */
+@media (min-width:761px) and (max-width:1279px){
+header > div{flex-wrap:nowrap!important}
+header nav{display:none!important}
+.mbtn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;padding:0;cursor:pointer}
+.mbtn span{display:block;width:24px;height:2px;background:#141414;position:relative;transition:background .2s}
+.mbtn span::before,.mbtn span::after{content:"";position:absolute;left:0;width:24px;height:2px;background:#141414;transition:transform .25s}
+.mbtn span::before{top:-7px}.mbtn span::after{top:7px}
+.menu-open .mbtn span{background:transparent}
+.menu-open .mbtn span::before{transform:translateY(7px) rotate(45deg)}
+.menu-open .mbtn span::after{transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:block;position:fixed;top:79px;right:0;bottom:0;left:auto;width:420px;box-shadow:-20px 0 40px rgba(0,0,0,.18);z-index:19;background:#141414;color:#fff;padding:28px 24px 40px;transform:translateX(100%);transition:transform .35s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+.menu-open .mnav{transform:none}
+.mnav a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #2A2A2A;font-size:20px;font-weight:600;color:#fff}
+.mnav a::after{content:"→";color:#E1000F;font-weight:500}
+.mnav .mnav-pdf{margin-top:28px;justify-content:center;border:0;background:#E1000F;padding:16px;font-size:16px;letter-spacing:.5px}
+.mnav .mnav-pdf::after{content:""}
+.mnav-info{margin-top:28px;font-size:14px;line-height:1.8;color:#A8A8A8}
+.menu-open{overflow:hidden}
+.mnav{visibility:hidden;transition:transform .35s cubic-bezier(.7,0,.2,1),visibility 0s linear .35s}
+.menu-open .mnav{visibility:visible;transition:transform .35s cubic-bezier(.7,0,.2,1),visibility 0s}
+.menu-open{overflow:auto}
+}
 /* ---------- celular ---------- */
 @media (max-width:760px){
 body{padding-bottom:68px}
@@ -156,6 +177,10 @@ html,body{overflow-x:hidden}
 .mnav{visibility:hidden;transition:transform .35s cubic-bezier(.7,0,.2,1),visibility 0s linear .35s}
 .menu-open .mnav{visibility:visible;transition:transform .35s cubic-bezier(.7,0,.2,1),visibility 0s}
 @media (max-width:760px){#fabricantes .mqi,#fabricantes .mqi>div{gap:56px!important}#fabricantes .mqi{padding-right:56px!important}}
+/* animações contínuas ficam paradas quando a seção não está na tela */
+.paused .kb,.paused .slh,.paused .slv,.paused .ti,.paused .mqi{animation-play-state:paused!important}
+#inicio .plx{will-change:translate}
+.tcard:hover{border-color:#E1000F!important;background:#1C1C1C}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:84px}
 body{overflow-x:hidden}
@@ -165,11 +190,11 @@ body{overflow-x:hidden}
 <body>
 <div style="font-family: Montserrat, system-ui, sans-serif; color: #141414; background: #FFFFFF; font-weight: 400">
 
-<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #ECECEC">
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.97); border-bottom: 1px solid #ECECEC">
 <div style="max-width: 1280px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <a href="#inicio" aria-label="Grupo ISOLEV — início"><img src="img/logo-isolev.png" alt="Grupo ISOLEV — Ar condicionado e ventilação" style="height: 50px; display: block"></a>
 <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase">
-<a href="#empresa">Empresa</a><a href="#atuacao">Atuação</a><a href="#engenharia">Engenharia</a><a href="#obras">Obras</a><a href="#ferrovias">Ferrovias</a><a href="#usinas">Usinas</a><a href="#contato">Contato</a>
+<a href="#empresa">Empresa</a><a href="#atuacao">Atuação</a><a href="#engenharia">Engenharia</a><a href="#obras">Obras</a><a href="#ferrovias">Ferrovias</a><a href="#usinas">Usinas</a><a href="#contato">Contato</a><a href="/trabalhe-conosco">Trabalhe conosco</a>
 <span aria-hidden="true" style="width: 1px; height: 28px; background: #E1000F"></span>
 <a href="https://isolev.blob.core.windows.net/portifolio/PORTFOLIO-ISOLEV-NOV26-R1.pdf" target="_blank" rel="noopener" style="color: #E1000F; font-weight: 700">Portfólio</a>
 </nav>
@@ -196,7 +221,7 @@ body{overflow-x:hidden}
 </div>
 </div>
 <div style="flex: 1.25 1 560px; min-width: 0; min-height: 680px; position: relative; overflow: hidden; container-type: size">
-<div style="position: absolute; left: 0; top: 50%; height: max(100cqh, calc(100cqw * 1887 / 2138)); aspect-ratio: 2138 / 1887; transform: translateY(-50%)">
+<div class="plx" style="position: absolute; left: 0; top: 50%; height: max(100cqh, calc(100cqw * 1887 / 2138)); aspect-ratio: 2138 / 1887; transform: translateY(-50%)">
 <div class="kb" style="position: absolute; inset: 0; transform-origin: 20% 50%">
 <div aria-hidden="true" class="slh" style="position: absolute; left: 24.60%; top: 2.91%; width: 46.45%; height: 2px; animation-duration: 7.1s; animation-delay: -0.5s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.50s"></div></div>
 <div aria-hidden="true" class="slh" style="position: absolute; left: 83.77%; top: 16.06%; width: 16.23%; height: 2px; animation-duration: 8.8s; animation-delay: -0.2s"><div class="lx" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 0.58s"></div></div>
@@ -232,24 +257,24 @@ body{overflow-x:hidden}
 <div aria-hidden="true" class="slv" style="position: absolute; left: 80.96%; top: 73.24%; width: 2px; height: 26.76%; animation-duration: 9.0s; animation-delay: -1.8s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 2.98s"></div></div>
 <div aria-hidden="true" class="slv" style="position: absolute; left: 59.12%; top: 74.14%; width: 2px; height: 25.86%; animation-duration: 8.4s; animation-delay: -1.4s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 3.06s"></div></div>
 <div aria-hidden="true" class="slv" style="position: absolute; left: 25.07%; top: 76.21%; width: 2px; height: 23.79%; animation-duration: 9.7s; animation-delay: -2.8s"><div class="ly" style="width: 100%; height: 100%; background: #E1000F; animation-delay: 3.14s"></div></div>
-<img src="img/mosaico.webp" alt="Mosaico de obras do Grupo ISOLEV" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-<div aria-hidden="true" class="tl" style="left: 11.366%; top: 4.081%; width: 38.260%; height: 12.719%; -webkit-mask-size: 261.369% 786.250%; mask-size: 261.369% 786.250%; -webkit-mask-position: 18.409% 4.675%; mask-position: 18.409% 4.675%"><div class="ti" style="background-size: 261.369% 786.250%; background-position: 18.409% 4.675%; transform-origin: 20% 30%; animation-duration: 10.9s; animation-delay: -1.4s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 50.421%; top: 4.081%; width: 31.993%; height: 19.502%; -webkit-mask-size: 312.573% 512.772%; mask-size: 312.573% 512.772%; -webkit-mask-position: 74.140% 5.069%; mask-position: 74.140% 5.069%"><div class="ti" style="background-size: 312.573% 512.772%; background-position: 74.140% 5.069%; transform-origin: 80% 40%; animation-duration: 12.9s; animation-delay: -0.7s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 83.583%; top: 4.134%; width: 16.417%; height: 11.447%; -webkit-mask-size: 609.117% 873.611%; mask-size: 609.117% 873.611%; -webkit-mask-position: 100.000% 4.668%; mask-position: 100.000% 4.668%"><div class="ti" style="background-size: 609.117% 873.611%; background-position: 100.000% 4.668%; transform-origin: 50% 80%; animation-duration: 12.2s; animation-delay: -3.3s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 84.425%; top: 15.845%; width: 15.014%; height: 25.013%; -webkit-mask-size: 666.044% 399.788%; mask-size: 666.044% 399.788%; -webkit-mask-position: 99.340% 21.131%; mask-position: 99.340% 21.131%"><div class="ti" style="background-size: 666.044% 399.788%; background-position: 99.340% 21.131%; transform-origin: 30% 70%; animation-duration: 9.3s; animation-delay: -4.6s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 11.366%; top: 17.594%; width: 38.167%; height: 16.322%; -webkit-mask-size: 262.010% 612.662%; mask-size: 262.010% 612.662%; -webkit-mask-position: 18.381% 21.026%; mask-position: 18.381% 21.026%"><div class="ti" style="background-size: 262.010% 612.662%; background-position: 18.381% 21.026%; transform-origin: 70% 20%; animation-duration: 9.2s; animation-delay: -3.9s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 50.000%; top: 24.589%; width: 33.770%; height: 16.799%; -webkit-mask-size: 296.122% 595.268%; mask-size: 296.122% 595.268%; -webkit-mask-position: 75.494% 29.554%; mask-position: 75.494% 29.554%"><div class="ti" style="background-size: 296.122% 595.268%; background-position: 75.494% 29.554%; transform-origin: 50% 50%; animation-duration: 9.4s; animation-delay: -0.8s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 34.097%; top: 33.757%; width: 15.388%; height: 9.168%; -webkit-mask-size: 649.848% 1090.751%; mask-size: 649.848% 1090.751%; -webkit-mask-position: 40.299% 37.165%; mask-position: 40.299% 37.165%"><div class="ti" style="background-size: 649.848% 1090.751%; background-position: 40.299% 37.165%; transform-origin: 20% 30%; animation-duration: 11.5s; animation-delay: -7.4s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 11.366%; top: 34.605%; width: 47.568%; height: 39.958%; -webkit-mask-size: 210.226% 250.265%; mask-size: 210.226% 250.265%; -webkit-mask-position: 21.677% 57.635%; mask-position: 21.677% 57.635%"><div class="ti" style="background-size: 210.226% 250.265%; background-position: 21.677% 57.635%; transform-origin: 80% 40%; animation-duration: 9.7s; animation-delay: -2.0s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 59.542%; top: 42.024%; width: 25.070%; height: 16.110%; -webkit-mask-size: 398.881% 620.724%; mask-size: 398.881% 620.724%; -webkit-mask-position: 79.463% 50.095%; mask-position: 79.463% 50.095%"><div class="ti" style="background-size: 398.881% 620.724%; background-position: 79.463% 50.095%; transform-origin: 50% 80%; animation-duration: 12.8s; animation-delay: -8.5s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 84.752%; top: 41.971%; width: 9.214%; height: 16.110%; -webkit-mask-size: 1085.279% 620.724%; mask-size: 1085.279% 620.724%; -webkit-mask-position: 93.354% 50.032%; mask-position: 93.354% 50.032%"><div class="ti" style="background-size: 1085.279% 620.724%; background-position: 93.354% 50.032%; transform-origin: 30% 70%; animation-duration: 12.5s; animation-delay: -3.6s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 94.528%; top: 43.667%; width: 5.472%; height: 29.518%; -webkit-mask-size: 1827.350% 338.779%; mask-size: 1827.350% 338.779%; -webkit-mask-position: 100.000% 61.955%; mask-position: 100.000% 61.955%"><div class="ti" style="background-size: 1827.350% 338.779%; background-position: 100.000% 61.955%; transform-origin: 70% 20%; animation-duration: 14.9s; animation-delay: -0.4s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 72.077%; top: 58.612%; width: 21.983%; height: 14.997%; -webkit-mask-size: 454.894% 666.784%; mask-size: 454.894% 666.784%; -webkit-mask-position: 92.386% 68.953%; mask-position: 92.386% 68.953%"><div class="ti" style="background-size: 454.894% 666.784%; background-position: 92.386% 68.953%; transform-origin: 50% 50%; animation-duration: 14.2s; animation-delay: -2.6s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 53.835%; top: 60.625%; width: 17.493%; height: 12.189%; -webkit-mask-size: 571.658% 820.435%; mask-size: 571.658% 820.435%; -webkit-mask-position: 65.249% 69.040%; mask-position: 65.249% 69.040%"><div class="ti" style="background-size: 571.658% 820.435%; background-position: 65.249% 69.040%; transform-origin: 20% 30%; animation-duration: 9.9s; animation-delay: -1.1s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 59.588%; top: 73.450%; width: 21.282%; height: 24.377%; -webkit-mask-size: 469.890% 410.217%; mask-size: 469.890% 410.217%; -webkit-mask-position: 75.698% 97.127%; mask-position: 75.698% 97.127%"><div class="ti" style="background-size: 469.890% 410.217%; background-position: 75.698% 97.127%; transform-origin: 80% 40%; animation-duration: 10.9s; animation-delay: -7.3s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 81.525%; top: 73.821%; width: 18.475%; height: 24.006%; -webkit-mask-size: 541.266% 416.556%; mask-size: 541.266% 416.556%; -webkit-mask-position: 100.000% 97.141%; mask-position: 100.000% 97.141%"><div class="ti" style="background-size: 541.266% 416.556%; background-position: 100.000% 97.141%; transform-origin: 50% 80%; animation-duration: 10.1s; animation-delay: -5.2s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 9.355%; top: 75.146%; width: 15.341%; height: 23.264%; -webkit-mask-size: 651.829% 429.841%; mask-size: 651.829% 429.841%; -webkit-mask-position: 11.050% 97.928%; mask-position: 11.050% 97.928%"><div class="ti" style="background-size: 651.829% 429.841%; background-position: 11.050% 97.928%; transform-origin: 30% 70%; animation-duration: 12.8s; animation-delay: -3.4s"></div></div>
-<div aria-hidden="true" class="tl" style="left: 25.491%; top: 75.305%; width: 33.349%; height: 22.523%; -webkit-mask-size: 299.860% 444.000%; mask-size: 299.860% 444.000%; -webkit-mask-position: 38.246% 97.196%; mask-position: 38.246% 97.196%"><div class="ti" style="background-size: 299.860% 444.000%; background-position: 38.246% 97.196%; transform-origin: 70% 20%; animation-duration: 12.3s; animation-delay: -0.6s"></div></div>
+<img class="mbase" src="img/mosaico/base.webp" alt="Mosaico de obras do Grupo ISOLEV" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<div aria-hidden="true" class="tl" style="left: 11.366%; top: 4.081%; width: 38.260%; height: 12.719%"><img class="ti" src="img/mosaico/f01.webp" alt="" loading="eager" decoding="async" style="transform-origin: 20% 30%; animation-duration: 10.9s; animation-delay: -1.4s"></div>
+<div aria-hidden="true" class="tl" style="left: 50.421%; top: 4.081%; width: 31.993%; height: 19.502%"><img class="ti" src="img/mosaico/f02.webp" alt="" loading="eager" decoding="async" style="transform-origin: 80% 40%; animation-duration: 12.9s; animation-delay: -0.7s"></div>
+<div aria-hidden="true" class="tl" style="left: 83.583%; top: 4.134%; width: 16.417%; height: 11.447%"><img class="ti" src="img/mosaico/f03.webp" alt="" loading="eager" decoding="async" style="transform-origin: 50% 80%; animation-duration: 12.2s; animation-delay: -3.3s"></div>
+<div aria-hidden="true" class="tl" style="left: 84.425%; top: 15.845%; width: 15.014%; height: 25.013%"><img class="ti" src="img/mosaico/f04.webp" alt="" loading="eager" decoding="async" style="transform-origin: 30% 70%; animation-duration: 9.3s; animation-delay: -4.6s"></div>
+<div aria-hidden="true" class="tl" style="left: 11.366%; top: 17.594%; width: 38.167%; height: 16.322%"><img class="ti" src="img/mosaico/f05.webp" alt="" loading="eager" decoding="async" style="transform-origin: 70% 20%; animation-duration: 9.2s; animation-delay: -3.9s"></div>
+<div aria-hidden="true" class="tl" style="left: 50.000%; top: 24.589%; width: 33.770%; height: 16.799%"><img class="ti" src="img/mosaico/f06.webp" alt="" loading="eager" decoding="async" style="transform-origin: 50% 50%; animation-duration: 9.4s; animation-delay: -0.8s"></div>
+<div aria-hidden="true" class="tl" style="left: 34.097%; top: 33.757%; width: 15.388%; height: 9.168%"><img class="ti" src="img/mosaico/f07.webp" alt="" loading="eager" decoding="async" style="transform-origin: 20% 30%; animation-duration: 11.5s; animation-delay: -7.4s"></div>
+<div aria-hidden="true" class="tl" style="left: 11.366%; top: 34.605%; width: 47.568%; height: 39.958%"><img class="ti" src="img/mosaico/f08.webp" alt="" loading="eager" decoding="async" style="transform-origin: 80% 40%; animation-duration: 9.7s; animation-delay: -2.0s"></div>
+<div aria-hidden="true" class="tl" style="left: 59.542%; top: 42.024%; width: 25.070%; height: 16.110%"><img class="ti" src="img/mosaico/f09.webp" alt="" loading="eager" decoding="async" style="transform-origin: 50% 80%; animation-duration: 12.8s; animation-delay: -8.5s"></div>
+<div aria-hidden="true" class="tl" style="left: 84.752%; top: 41.971%; width: 9.214%; height: 16.110%"><img class="ti" src="img/mosaico/f10.webp" alt="" loading="eager" decoding="async" style="transform-origin: 30% 70%; animation-duration: 12.5s; animation-delay: -3.6s"></div>
+<div aria-hidden="true" class="tl" style="left: 94.528%; top: 43.667%; width: 5.472%; height: 29.518%"><img class="ti" src="img/mosaico/f11.webp" alt="" loading="eager" decoding="async" style="transform-origin: 70% 20%; animation-duration: 14.9s; animation-delay: -0.4s"></div>
+<div aria-hidden="true" class="tl" style="left: 72.077%; top: 58.612%; width: 21.983%; height: 14.997%"><img class="ti" src="img/mosaico/f12.webp" alt="" loading="eager" decoding="async" style="transform-origin: 50% 50%; animation-duration: 14.2s; animation-delay: -2.6s"></div>
+<div aria-hidden="true" class="tl" style="left: 53.835%; top: 60.625%; width: 17.493%; height: 12.189%"><img class="ti" src="img/mosaico/f13.webp" alt="" loading="eager" decoding="async" style="transform-origin: 20% 30%; animation-duration: 9.9s; animation-delay: -1.1s"></div>
+<div aria-hidden="true" class="tl" style="left: 59.588%; top: 73.450%; width: 21.282%; height: 24.377%"><img class="ti" src="img/mosaico/f14.webp" alt="" loading="eager" decoding="async" style="transform-origin: 80% 40%; animation-duration: 10.9s; animation-delay: -7.3s"></div>
+<div aria-hidden="true" class="tl" style="left: 81.525%; top: 73.821%; width: 18.475%; height: 24.006%"><img class="ti" src="img/mosaico/f15.webp" alt="" loading="eager" decoding="async" style="transform-origin: 50% 80%; animation-duration: 10.1s; animation-delay: -5.2s"></div>
+<div aria-hidden="true" class="tl" style="left: 9.355%; top: 75.146%; width: 15.341%; height: 23.264%"><img class="ti" src="img/mosaico/f16.webp" alt="" loading="eager" decoding="async" style="transform-origin: 30% 70%; animation-duration: 12.8s; animation-delay: -3.4s"></div>
+<div aria-hidden="true" class="tl" style="left: 25.491%; top: 75.305%; width: 33.349%; height: 22.523%"><img class="ti" src="img/mosaico/f17.webp" alt="" loading="eager" decoding="async" style="transform-origin: 70% 20%; animation-duration: 12.3s; animation-delay: -0.6s"></div>
 </div>
 </div>
 </div>
@@ -468,6 +493,11 @@ body{overflow-x:hidden}
 <a href="mailto:isolev@isolev.com.br" style="display: flex; align-items: center; gap: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>isolev@isolev.com.br</a>
 <div style="display: flex; align-items: flex-start; gap: 14px; font-weight: 300; color: #DADADA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Av. Dilermando Reis, 160 — Jardim Ubirajara, São Paulo/SP · 04458-030</div>
 </div>
+<a href="/trabalhe-conosco" class="tcard" style="margin-top: 44px; position: relative; background: #141414; display: flex; align-items: center; gap: 18px; border: 1px solid #333; padding: 20px 22px; transition: border-color .25s, background .25s">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E1000F" stroke-width="1.6" aria-hidden="true" style="flex: none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M17 8v6M14 11h6"></path></svg>
+<span style="flex: 1"><strong style="display: block; font-size: 16px; font-weight: 600; color: #FFFFFF">Trabalhe conosco</strong><span style="font-size: 14px; font-weight: 300; color: #BDBDBD">Quer fazer parte do Grupo ISOLEV? Envie seu currículo.</span></span>
+<span aria-hidden="true" style="color: #E1000F; font-size: 22px">→</span>
+</a>
 </div>
 <form id="contato-form" class="rv" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; color: #141414; padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600">Nome<input name="nome" autocomplete="name" required style="height: 46px; border: 1px solid #D6D6D6; padding: 0 14px; font: inherit; font-weight: 400"></label>
@@ -505,26 +535,29 @@ body{overflow-x:hidden}
   }
 
 
-  // parallax do mosaico: rolagem
+  // parallax do mosaico: move só o bloco (fotos + linhas juntas), um elemento por quadro
   (function(){
-    var hero=document.getElementById('inicio');
-    if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var fine=false; // movimento pelo mouse desligado: só a rolagem, como no celular
-    var mx=0,my=0,cx=0,cy=0,sp=0,cs=0,run=false;
+    var hero=document.getElementById('inicio'), blk=hero&&hero.querySelector('.plx');
+    if(!blk||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var sp=0,cs=0,run=false,vis=true;
     function loop(){
-      cx+=(mx-cx)*.08; cy+=(my-cy)*.08; cs+=(sp-cs)*.15;
-      var px=0, py=cs*60, lx=px, ly=py; // fotos e linhas se movem juntas
-      hero.style.setProperty('--px',px.toFixed(2)+'px'); hero.style.setProperty('--py',py.toFixed(2)+'px');
-      hero.style.setProperty('--lx',lx.toFixed(2)+'px'); hero.style.setProperty('--ly',ly.toFixed(2)+'px');
-      if(Math.abs(mx-cx)>.001||Math.abs(my-cy)>.001||Math.abs(sp-cs)>.001){requestAnimationFrame(loop)}else{run=false}
+      cs+=(sp-cs)*.15;
+      blk.style.translate='0 '+(cs*60).toFixed(1)+'px';
+      if(Math.abs(sp-cs)>.0005){requestAnimationFrame(loop)}else{run=false}
     }
-    function kick(){if(!run){run=true;requestAnimationFrame(loop)}}
-    if(fine){
-      hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();mx=((e.clientX-r.left)/r.width)*2-1;my=((e.clientY-r.top)/r.height)*2-1;kick()});
-      hero.addEventListener('mouseleave',function(){mx=0;my=0;kick()});
+    function onScroll(){
+      if(!vis)return;
+      var r=hero.getBoundingClientRect();sp=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));
+      if(!run){run=true;requestAnimationFrame(loop)}
     }
-    function onScroll(){var r=hero.getBoundingClientRect();sp=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));kick()}
+    new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)onScroll()}).observe(hero);
     window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  })();
+  // pausa as animações contínuas das seções fora da tela
+  (function(){
+    if(!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})},{rootMargin:'150px 0px'});
+    document.querySelectorAll('section, #fabricantes').forEach(function(s){io.observe(s)});
   })();
   // menu do celular
   var mb=document.querySelector('.mbtn'),root=document.documentElement;
@@ -580,7 +613,7 @@ body{overflow-x:hidden}
   var last=performance.now();
   function tick(t){
     var dt=Math.min(t-last,50)/1000; last=t;
-    if(!drag){
+    if(!drag && !box.classList.contains('paused')){
       var target=hover?0:BASE;
       v+= (target-v)*Math.min(1,dt*2.2);            // embalo vai voltando ao ritmo normal
       x+=v*dt; wrap(); draw();
