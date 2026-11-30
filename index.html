@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="1.0.1 · 30/11/2026">
+<meta name="versao" content="1.0.2 · 30/11/2026">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grupo ISOLEV — Ar condicionado e ventilação desde 1962</title>
 <meta name="description" content="Há 64 anos o Grupo ISOLEV projeta e instala sistemas de ar condicionado, ventilação e exaustão mecânica, pressurização de escadas e extração de fumaça para grandes obras no Brasil e na América do Sul.">
@@ -123,7 +123,7 @@ section[aria-label="Números"] > div > div > div:last-child{font-size:12px!impor
 #engenharia > div:first-child{padding-bottom:40px!important}
 #engenharia > div:first-child > div:last-child{grid-template-rows:180px 140px!important}
 #engenharia > div:first-child > div:first-child > div > div > div:first-child{font-size:20px!important}
-#engenharia .mq img{transform:scale(.75)}
+#engenharia .mqi img{transform:scale(.75)}
 /* obras */
 #obras article img{height:220px!important}
 #obras article > div:last-child{padding:18px 18px 22px!important}
@@ -145,6 +145,16 @@ footer > div{flex-direction:column;align-items:flex-start!important;padding:32px
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* fabricantes: roda sozinho, mas aceita arrastar com o dedo; para ao segurar */
+.mqs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.mqs::-webkit-scrollbar{display:none}
+.mqs img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+/* nada vaza para os lados */
+html,body{overflow-x:hidden}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+.mnav{visibility:hidden;transition:transform .35s cubic-bezier(.7,0,.2,1),visibility 0s linear .35s}
+.menu-open .mnav{visibility:visible;transition:transform .35s cubic-bezier(.7,0,.2,1),visibility 0s}
+@media (max-width:760px){#fabricantes .mqi,#fabricantes .mqi>div{gap:56px!important}#fabricantes .mqi{padding-right:56px!important}}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:84px}
 body{overflow-x:hidden}
@@ -311,7 +321,7 @@ body{overflow-x:hidden}
 </div>
 <div style="background: #FFFFFF; padding: 36px 0 40px; overflow: hidden">
 <div style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #E1000F; text-align: center; margin-bottom: 28px">FABRICANTES COM QUE TRABALHAMOS</div>
-<div class="mq" style="display: flex; align-items: center; width: max-content; gap: 88px; padding-right: 88px">
+<div class="mqs" id="fabricantes"><div class="mqi" style="display: flex; align-items: center; width: max-content; gap: 88px; padding-right: 88px">
 <img src="img/fab-carrier.png" alt="Carrier" style="height: 46px; width: auto; display: block">
 <img src="img/fab-daikin.png" alt="Daikin" style="height: 32px; width: auto; display: block">
 <img src="img/fab-trane.png" alt="Trane" style="height: 34px; width: auto; display: block">
@@ -332,7 +342,7 @@ body{overflow-x:hidden}
 <img src="img/fab-johnson-controls.png" alt="" style="height: 46px; width: auto; display: block">
 <img src="img/fab-trox.png" alt="" style="height: 28px; width: auto; display: block">
 </div>
-</div>
+</div></div>
 </div>
 </section>
 
@@ -531,6 +541,38 @@ body{overflow-x:hidden}
     var corpo='Nome: '+v('nome')+'\nEmpresa: '+v('empresa')+'\nE-mail: '+v('email')+'\nTelefone: '+v('telefone')+'\n\n'+v('mensagem');
     location.href='mailto:comercial@isolev.com.br?subject='+encodeURIComponent('Contato pelo site — '+(v('empresa')||v('nome')))+'&body='+encodeURIComponent(corpo);
   });
+})();
+</script>
+
+<script>
+// fabricantes: rolagem automática + arrastar com o dedo/mouse; segurar pausa
+(function(){
+  var s=document.getElementById('fabricantes'); if(!s) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pos=0, hold=false, resumeAt=0, last=performance.now(), speed=40; // px/s
+  function half(){return s.scrollWidth/2}
+  function wrap(){var h=half(); if(h<=0)return; if(s.scrollLeft>=h){s.scrollLeft-=h} else if(s.scrollLeft<=0){s.scrollLeft+=h} pos=s.scrollLeft}
+  s.scrollLeft=1; pos=1;
+  function pause(){hold=true}
+  function release(){hold=false; resumeAt=performance.now()+1200}
+  s.addEventListener('touchstart',pause,{passive:true});
+  s.addEventListener('touchend',release,{passive:true});
+  s.addEventListener('touchcancel',release,{passive:true});
+  // mouse: arrastar no computador
+  var down=false,sx=0,sl=0;
+  s.addEventListener('mousedown',function(e){down=true;pause();sx=e.clientX;sl=s.scrollLeft;s.style.cursor='grabbing';e.preventDefault()});
+  addEventListener('mousemove',function(e){if(!down)return;s.scrollLeft=sl-(e.clientX-sx);wrap()});
+  addEventListener('mouseup',function(){if(!down)return;down=false;s.style.cursor='';release()});
+  s.addEventListener('mouseenter',function(){if(!down)hold=true});
+  s.addEventListener('mouseleave',function(){if(!down)release()});
+  s.addEventListener('scroll',function(){ if(hold||performance.now()<resumeAt){wrap()} },{passive:true});
+  function tick(t){
+    var dt=Math.min(t-last,64)/1000; last=t;
+    if(!reduce && !hold && t>=resumeAt){ pos+=speed*dt; s.scrollLeft=pos; if(Math.abs(s.scrollLeft-pos)>2) pos=s.scrollLeft; wrap() }
+    else pos=s.scrollLeft;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
